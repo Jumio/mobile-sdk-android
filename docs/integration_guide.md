@@ -299,7 +299,7 @@ with(JumioPreloader) {
 
 ## Initialization
 
-Create an OAuth2 Client ID and Client secret pair for your backend in the Jumio Portal under **Settings &gt; Configuration &gt; API credentials &gt; OAuth2 Client**s, with the permission **"Initiate" only**. See [API Credentials](https://documentation.jumio.ai/docs/portals/settings/IDVSettings#api-credentials) for details. 
+Create an OAuth2 Client ID and Client secret pair for your backend in the Jumio Portal under **Settings &gt; Configuration &gt; API credentials &gt; OAuth2 Clients**, with the permission **"Initiate" only**. See [API Credentials](https://documentation.jumio.ai/docs/portals/settings/IDVSettings#api-credentials) for details. 
 
 ⚠️&nbsp;__Security requirement: keep credentials off the device__  
 Your Client ID, Client secret, and any legacy API token and API secret must __NEVER__ be embedded in, bundled with, or stored in your mobile app. This includes source code, BuildConfig fields, resources, configuration files and build scripts. Credentials in a published app can be extracted, even if obfuscated. Use them only on your server. The app must only ever receive the SDK token.
