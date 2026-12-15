@@ -24,8 +24,6 @@ Jumio’s products allow businesses to establish the genuine identity of their u
 	- [Bundling models in the app](#bundling-models-in-the-app)
 	- [Preloading models](#preloading-models)
 - [Initialization](#initialization)
-	- [Requesting a Token (via OAuth2)](#requesting-a-token-via-oauth2)
-	- [Initializing the Jumio SDK](#initializing-the-jumio-sdk)
 - [Configuration](#configuration)
 	- [Workflow Selection](#workflow-selection)
 	- [Transaction Identifiers](#transaction-identifiers)
@@ -301,34 +299,35 @@ with(JumioPreloader) {
 
 ## Initialization
 
-### Requesting a Token (via OAuth2)
-
-Your OAuth2 credentials are constructed using your API token as the Client ID and your API secret as the Client secret. You can view and manage your Client ID and secret in the Jumio Portal under:
+Your OAuth2 credentials are constructed using your previous API token as the Client ID and your previous API secret as the Client secret. You can manage them in the Jumio Portal under:
 
 - **Settings &lt; API credentials &lt; OAuth2 Clients**
 
-Client ID and Client secret are used to generate an OAuth2 access token. Send a workflow request using the acquired OAuth2 access token to receive the SDK token necessary to initialize the Jumio SDK.
+⚠️&nbsp;__Security requirement: keep credentials off the device__
+Your Client ID, Client secret, and any legacy API token and API secret must __NEVER__ be embedded in, bundled with, or stored in your mobile app. This includes source code, BuildConfig fields, resources, configuration files and build scripts. Credentials in a published app can be extracted, even if obfuscated. Use them only on your server. The app must only ever receive the SDK token.
 
-OAuth2 has to be activated for your account. Contact your Jumio Account Manager for activation. For more details, please refer to [Authentication and Encryption](../README.md#authentication-and-encryption).
+### How initialization works
 
-### Initializing the Jumio SDK
+1. Your app asks your backend to start a new transaction. Authenticate this call as you would any other call to your backend.
+2. Your backend uses the Client ID and Client secret to generate an OAuth2 access token. The access token is valid for 60 minutes, so cache it on the server and reuse it until it expires. 
+3. Your backend starts a workflow transaction using the OAuth2 access token and receives the SDK token. For more details, please refer to Authentication and Encryption.
+4. Your backend returns only the SDK token to the app.
+5. Your app initializes the Jumio SDK with the SDK token.
 
-Use your acquired SDK token and your according datacenter to initialize the `JumioSDK`:
 
 ```kotlin
-const val YOUR_SDK_TOKEN = ""
-const val YOUR_DATACENTER = ""
-
-val context: Context = ...
 sdk = JumioSDK(context).apply {
-	token = "YOUR_SDK_TOKEN"
-	datacenter = "YOUR_DATACENTER"
+    token = sdkTokenFromYourBackend   // obtained at runtime, NEVER HARDCODED
+    datacenter = jumioDataCenter
 }
 ```
 
 Data center is set to `"US"` by default. If your customer account is in the EU data center, use `"EU"` instead. Alternatively, use `"SG"` for Singapore.
 
-⚠️&nbsp;__Tip:__ We strongly recommend storing all credentials outside of your app! We suggest loading them during runtime from your server-side implementation.
+Start a new transaction immediately before launching the SDK, once for each verification, and do not persist the SDK token on the device. The SDK token is valid for 30 minutes by default.
+
+⚠️&nbsp;__Already shipped credentials in an app?__ Treat them as compromised. Rotate them and release an updated app version that retrieves the SDK token from your backend. Contact your Jumio Account Manager if you need help.
+
 
 ## Configuration
 
