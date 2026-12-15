@@ -303,7 +303,7 @@ Your OAuth2 credentials are constructed using your previous API token as the Cli
 
 - **Settings &lt; API credentials &lt; OAuth2 Clients**
 
-⚠️&nbsp;__Security requirement: keep credentials off the device__
+⚠️&nbsp;__Security requirement: keep credentials off the device__  
 Your Client ID, Client secret, and any legacy API token and API secret must __NEVER__ be embedded in, bundled with, or stored in your mobile app. This includes source code, BuildConfig fields, resources, configuration files and build scripts. Credentials in a published app can be extracted, even if obfuscated. Use them only on your server. The app must only ever receive the SDK token.
 
 ### How initialization works
