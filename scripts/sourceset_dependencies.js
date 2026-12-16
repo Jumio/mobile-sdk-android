@@ -1,1 +1,1 @@
-sourceset_dependencies = '{":jumio-nfc/main":[],":jumio-nfc/release":[],":jumio-digital-identity/main":[],":jumio-digital-identity/release":[],":jumio-core/main":[],":jumio-core/release":[]}'
+sourceset_dependencies = '{":jumio-nfc/main":[],":jumio-digital-identity/main":[],":jumio-core/main":[]}'
