@@ -45,7 +45,7 @@ Jumio’s products allow businesses to establish the genuine identity of their u
 
 ## Release Notes
 
-Please refer to our [Change Log](changelog.md) for more information. Current SDK version: **4.19.1**
+Please refer to our [Change Log](changelog.md) for more information. Current SDK version: **4.20.0**
 
 For technical changes that should be considered when updating the SDK, please read our [Transition Guide](transition_guide.md).
 
@@ -73,38 +73,40 @@ If an optional module is **not linked**, some functionalities may not be availab
 ```groovy
 // [Mandatory] Jumio Core library
 dependencies {
-	implementation "com.jumio.android:core:4.19.1"
+	implementation "com.jumio.android:core:4.20.0"
 	...
 }
 
 // [Optional] Extraction methods
 dependencies {
-	implementation "com.jumio.android:docfinder:4.19.1"          // Autocapture library, includes all previous scanning methods
-	implementation "com.jumio.android:barcode-mlkit:4.19.1"      // Barcode scanning library, assists Autocapture
-	implementation "com.jumio.android:nfc:4.19.1"                // NFC scanning library, assists Autocapture
-	implementation "com.jumio.android:liveness:4.19.1"           // Face Liveness library
-	implementation "com.jumio.android:digital-identity:4.19.1"   // Digital Identity verification library
+	implementation "com.jumio.android:docfinder:4.20.0"          // Autocapture library, includes all previous scanning methods
+	implementation "com.jumio.android:barcode-mlkit:4.20.0"      // Barcode scanning library, assists Autocapture
+	implementation "com.jumio.android:nfc:4.20.0"                // NFC scanning library, assists Autocapture
+	implementation "com.jumio.android:liveness:4.20.0"           // Face Liveness library
+	implementation "com.jumio.android:digital-identity:4.20.0"   // Digital Identity verification library
   	...
 }
 
 // [Optional] Jumio Default UI
 dependencies {
-	implementation "com.jumio.android:defaultui:4.19.1"
+	implementation "com.jumio.android:defaultui:4.20.0"
 	...
 }
 
 // [Optional] Additional functionality
 dependencies {
-	implementation "com.jumio.android:camerax:4.19.1"         // CameraX library
+	implementation "com.jumio.android:camerax:4.20.0"         // CameraX library
   	...
 }
 ```
+
+⚠️&nbsp;__Note:__ Starting with SDK 4.20.0 the Default UI module requires Android Gradle plugin 9.1.0 or higher, Gradle 9.3.1 or higher and compile SDK 37 or higher. See the [Transition Guide](transition_guide.md#build-requirements) for details.
 
 In addition to specifying individual dependencies, you can also use a BOM (Bill of Materials) to manage all the dependency versions at once. By using BOM, you ensure that all the dependencies are automatically aligned to the correct versions, reducing the need to manually update version numbers across your dependencies.
 
 ```groovy
 dependencies {
-		implementation platform("com.jumio.android:bom:4.19.1")
+		implementation platform("com.jumio.android:bom:4.20.0")
 		implementation "com.jumio.android:core"
 		implementation "com.jumio.android:barcode-mlkit"
 		implementation "com.jumio.android:camerax"
@@ -129,6 +131,8 @@ Please note: `com.jumio.android:camerax` will be linked transitively when `com.j
 #### Barcode Scanning
 
 In order to benefit from barcode scanning functionality included in the `com.jumio.android:docfinder` dependency, please add `com.jumio.android:barcode-mlkit` to your `build-gradle` file.
+
+The module is also used to read the barcode of images that are captured manually (if the **Automatic Barcode Extraction** merchant setting is enabled) and to retry a part in barcode mode after it was rejected with `218` (see [Instant Feedback](#instant-feedback)). If the capture fallback policy of your merchant account for IDs is **Strict**, the module is mandatory: when it is not linked, the SDK reports a non-retryable [`JumioError`][jumioerror] with the code `N010000`. With the **Soft** and **Disabled** policy, the SDK uses manual capture instead.
 
 This dependency includes `com.google.android.gms:play-services-mlkit-barcode-scanning` library - if your application includes **other Google ML-kit libraries**, it might be necessary to override meta-data specified in the application tag of the `play-services-mlkit-barcode-scanning` manifest by [merging multiple manifests](https://developer.android.com/studio/build/manage-manifests#merge-manifests):
 
@@ -170,6 +174,8 @@ JumioSDK.isSupportedPlatform(context: Context)
 If you submit your app to the Google Play Store a [Prominent Disclosure](https://support.google.com/googleplay/android-developer/answer/11150561) explaining the collected [User Data](https://support.google.com/googleplay/android-developer/answer/10144311) is required. The collected user data also needs to be declared in your [Data Safety Form](https://play.google.com/console/developers/app/app-content/data-privacy-security) and the [Privacy Policy](https://play.google.com/console/developers/app/app-content/privacy-policy) related to your application.
 
 Other stores might require something similar - please check before submitting your app to the store.
+
+If the SDK is configured to collect the location of the device (see [Location Collection](#location-collection)), your app has to show its own prominent disclosure for the location before it requests the location permission. Also declare the location (approximate and, if the user grants it, precise) as collected data in your [Data Safety Form](https://play.google.com/console/developers/app/app-content/data-privacy-security). The SDK collects it as a fraud prevention signal.
 
 Please see the [Jumio Privacy Policy for Online Services](https://www.jumio.com/legal-information/privacy-notices/jumio-corp-privacy-policy-for-online-services/) for further information.
 
@@ -299,7 +305,7 @@ with(JumioPreloader) {
 
 ## Initialization
 
-Create an OAuth2 Client ID and Client secret pair for your backend in the Jumio Portal under **Settings &gt; Configuration &gt; API credentials &gt; OAuth2 Clients**, with the permission **"Initiate" only**. See [API Credentials](https://documentation.jumio.ai/docs/portals/settings/IDVSettings#api-credentials) for details. 
+Create an OAuth2 Client ID and Client secret pair for your backend in the Jumio Portal under **Settings &gt; Configuration &gt; API credentials &gt; OAuth2 Clients**, with the permission **"Initiate" only**. See [API Credentials](https://documentation.jumio.ai/docs/portals/settings/IDVSettings#api-credentials) for details.
 
 ⚠️&nbsp;__Security requirement: keep credentials off the device__  
 Your Client ID, Client secret, and any legacy API token and API secret must __NEVER__ be embedded in, bundled with, or stored in your mobile app. This includes source code, BuildConfig fields, resources, configuration files and build scripts. Credentials in a published app can be extracted, even if obfuscated. Use them only on your server. The app must only ever receive the SDK token.
@@ -307,7 +313,7 @@ Your Client ID, Client secret, and any legacy API token and API secret must __NE
 ### How initialization works
 
 1. Your app asks your backend to start a new transaction. Authenticate this call as you would any other call to your backend.
-2. Your backend uses the Client ID and Client secret to generate an OAuth2 access token. The access token is valid for 60 minutes, so cache it on the server and reuse it until it expires. 
+2. Your backend uses the Client ID and Client secret to generate an OAuth2 access token. The access token is valid for 60 minutes, so cache it on the server and reuse it until it expires.
 3. Your backend starts a workflow transaction using the OAuth2 access token and receives the SDK token. For more details, please refer to Authentication and Encryption.
 4. Your backend returns only the SDK token to the app.
 5. Your app initializes the Jumio SDK with the SDK token.
@@ -325,7 +331,6 @@ Data center is set to `"US"` by default. If your customer account is in the EU d
 Start a new transaction immediately before launching the SDK, once for each verification, and do not persist the SDK token on the device. The SDK token is valid for 30 minutes by default.
 
 ⚠️&nbsp;__Already shipped credentials in an app?__ Treat them as compromised. Rotate them and release an updated app version that retrieves the SDK token from your backend. Contact your Jumio Account Manager if you need help.
-
 
 ## Configuration
 
@@ -504,6 +509,7 @@ List of all possible **_reject reasons_** the SDK could return if Instant Feedba
 | 201  | NO_DOC               | No document could be detected                      |
 | 206  | MISSING_BACK         | Backside of the document is missing                |
 | 214  | MISSING_FRONT        | Frontside of the document is missing               |
+| 218  | MISSING_BARCODE      | Barcode of the document is missing or not readable |
 | 401  | UNSUPPORTED_DOCUMENT | Document is not supported                          |
 | 501  | INVALID_CERTIFICATE  | Document certificate could not be validated        |
 | 2001 | BLURRY               | Document image is unusable because it is blurry    |
@@ -619,6 +625,53 @@ The `termsOfUse` parameter provides a [`JumioTermsOfUse`](https://jumio.github.i
 - `url`: The URL to redirect the user to Jumio’s terms of use details.
 
 If the `termsOfUse` parameter is `null`, then it should be ignored.
+
+#### Location Collection
+
+Depending on the **Geo Location Collection Policy** merchant setting, which is configured in the Jumio portal, the SDK collects the location of the device as a fraud prevention signal. The setting is one of:
+
+- **Disabled:** no location is collected. [`jumioController.isLocationRequired`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.controller/-jumio-controller/is-location-required.html) is `false`.
+- **Soft:** the location is collected if possible. If the user does not consent, does not grant the permission, or the location can not be determined, the user journey continues without it.
+- **Strict:** the location has to be collected. [`jumioController.start(credentialInfo)`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.controller/-jumio-controller/start.html) throws an `IllegalArgumentException` ("Geo Location Required") until [`startLocating`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.controller/-jumio-controller/start-locating.html) has finished with [`JumioLocationState.FINISHED`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-location-state/index.html).
+
+If `isLocationRequired` is `true`, call `startLocating(prominentDisclosureConsented, locationInterface)` before you start the first credential. The SDK never shows a dialog or requests a permission by itself, so the following steps are the responsibility of your app and have to be done before:
+
+1. **Prominent disclosure:** show your own prominent in-app disclosure that explains what is collected and why, and ask the user for consent. Google Play's User Data policy requires it, see [Prominent in-app disclosure](https://support.google.com/googleplay/android-developer/answer/9799150?hl=en#Prominent%20in-app%20disclosure). The SDK can not verify it, the result is passed as `prominentDisclosureConsented`. If it is `false`, no location is collected.
+2. **Location permission:** declare the precise and the approximate location permission in your `AndroidManifest.xml` and request both together at runtime after the user accepted the disclosure. `JumioFeaturePermissions.LOCATION.permissions` lists them, request them with one call (e.g. `ActivityResultContracts.RequestMultiplePermissions`). On Android 12 and later the user can then choose between the precise and the approximate location. One of the two permissions is enough, `JumioSDK.hasPermissionsFor(context, JumioFeaturePermissions.LOCATION)` returns `true` as soon as either is granted. The precise location is more reliable: with only the approximate permission the system may delay or blur the location. If the user denied it for good, the system does not show its dialog anymore, so explain why it is needed in your own dialog and send the user to the app settings. If you use the Android location button (see below), it requests the permission instead of your own request.
+3. **Device location:** the location setting of the device has to be turned on, which only the user can do. Check it with `JumioSDK.isDeviceLocationEnabled(context)`. You can send the user to the system location settings, or use the Google Play services dialog (`LocationServices.getSettingsClient(activity).checkLocationSettings(...)`) to let them turn it on without leaving your app.
+
+```xml
+<manifest>
+	<!--Get the location of the device, requested at runtime. The user can choose to share only the approximate location.-->
+	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	<!--Only if you use the Android location button, see below-->
+	<uses-permission android:name="android.permission.USE_LOCATION_BUTTON" />
+</manifest>
+```
+
+```kotlin
+if (jumioController.isLocationRequired) {
+	// 1. prominent disclosure, 2. location permission, 3. device location, then:
+	jumioController.startLocating(prominentDisclosureConsented = true, locationInterface = object : JumioLocationInterface {
+		override fun location(state: JumioLocationState, error: JumioLocationError?) {
+			when (state) {
+				JumioLocationState.LOCATING -> { /* the location is being determined */ }
+				JumioLocationState.FINISHED -> { /* continue with jumioController.start(credentialInfo) */ }
+				JumioLocationState.ERROR -> { /* only with the Strict policy: fix the reason named in error, then call startLocating again */ }
+			}
+		}
+	})
+}
+```
+
+The [`JumioLocationInterface`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.interfaces/-jumio-location-interface/index.html) is called on the main thread. [`JumioLocationState.ERROR`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-location-state/index.html) is only reported with the Strict policy and carries the reason as [`JumioLocationError`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-location-error/index.html). With the Soft policy a missing consent, permission or location ends in `FINISHED`. If locating is already in progress, no second collection is started and the result is reported to the latest interface. Once it has finished successfully, calling `startLocating` again does not collect the location a second time.
+
+**Android location button:** Android 17 (API level 37) adds a system-rendered [location button](https://developer.android.com/guide/topics/permissions/private-alternatives/location-button) that grants the **precise** location for the current session only. The [Google Play policy](https://support.google.com/googleplay/android-developer/answer/17033915?hl=en) requires it for apps that target Android 17 or later and only need the precise location for one-time (session-based) features. According to the policy page, the declaration in the Play Console becomes available in November 2026 and compliance becomes mandatory for all apps on 27 January 2027, the dates might change. Whether the policy applies to your app and to the collection of the location by the SDK is a decision for you and Google Play, please check the policy and the Play Console declaration.
+
+- **Default UI:** it uses the button to request the location permission. Because of that, the Default UI module needs **Android Gradle plugin 9.1.0 or higher** (which requires Gradle 9.3.1 or higher) and **compile SDK 37** or higher, as the button comes from the experimental [`androidx.core.locationbutton:locationbutton`](https://developer.android.com/jetpack/androidx/releases/core-locationbutton) library (`1.0.0-alpha01`). The Custom UI approach without the Default UI module is not affected.
+- **Manifest:** declare `android.permission.USE_LOCATION_BUTTON` in your `AndroidManifest.xml` together with the location permissions, the SDK does not declare it for you.
+- **Custom UI:** instead of requesting the permission yourself, you can show the button (`androidx.core.locationbutton:locationbutton` for Views, `androidx.core.locationbutton:locationbutton-compose` for Compose) after the user consented to the disclosure, see the [documentation](https://developer.android.com/guide/topics/permissions/private-alternatives/location-button). On Android 16 and lower it shows the standard permission prompt.
 
 ### Credential Handling
 
@@ -853,12 +906,13 @@ Start the scanning process by initializing the [`JumioScanPart`][jumioscanpart].
 
 `currentScanPart = currentCredential?.initScanPart(credentialPart, yourJumioScanPartInterface)`
 
-- [`JumioCredentialPart`][jumiocredentialpart] values: `FRONT`, `BACK`, `MULTIPART`, `FACE`, `DOCUMENT`, `NFC`, `DIGITAL`
+- [`JumioCredentialPart`][jumiocredentialpart] values: `FRONT`, `BACK`, `MULTIPART`, `FACE`, `DOCUMENT`, `NFC`, `DIGITAL`, `ADDITIONAL_PART` (not part of `credentialParts`, see below)
 
 Each [`jumioScanPart`][jumioscanpart] has an associated `scanMode`. Depending on the scan mode, you need to provide a different user guidance. The following scan modes are available for the different `JumioCredentialPart`s:
 
 - [`JumioScanMode`][jumioScanMode] values:
   - `FRONT`, `BACK`, `MULTIPART`: `MANUAL`, `BARCODE`, `DOCFINDER`
+  - `ADDITIONAL_PART`: `MANUAL`
   - `DIGITAL`: `WEB`, `FILE`
   - `NFC`: `NFC`
   - `FACE`: `FACE_MANUAL`, `JUMIO_LIVENESS`, `JUMIO_PREMIUM`
@@ -867,6 +921,8 @@ Each [`jumioScanPart`][jumioscanpart] has an associated `scanMode`. Depending on
 During the scanning process, use the `onUpdate` function of the `JumioScanPartInterface` to check on the scanning progress and update your user guidance accordingly.
 
 `MULTIPART` handles the scanning of multiple sides in one seamless capture experience. When a [`MULTIPART`][jumiomultipart] scan part is started, an additional [`NEXT_PART`][nextpart] step is sent after [`IMAGE_TAKEN`][imagetaken]. This signals that another side of the document should be scanned now. The step returns the [`JumioCredentialPart`][jumiocredentialpart] that should be scanned next. We suggest to actively guide the user to move to the next part, e.g. by showing an animation and by disabling the extraction during the animation. Please also check the new [`NEXT_PART`][nextpart] scan step for this [`JumioCredentialPart`][jumiocredentialpart]
+
+Some documents require additional pages after the mandatory parts, e.g. a page of a passport. In this case a [`NEXT_PART`][nextpart] step with [`ADDITIONAL_PART`][jumioadditionalpart] is sent after the last mandatory part, and the page has to be captured manually. The number of the page is available in [`currentScanPart?.additionalPart?.pageNumber`][jumioadditionalpart-pagenumber] (`null` if it is not known), use it to show the right user guidance. [`IMAGE_TAKEN`][imagetaken] reports `ADDITIONAL_PART` as `scanPart`. If there are several additional pages, [`NEXT_PART`][nextpart] is sent for each of them. [`CAN_FINISH`][canfinish] is only sent after all additional pages are captured. As `ADDITIONAL_PART` is only known during the scan, it is not part of `currentCredential?.credentialParts`.
 
 Start the execution of the acquired [`JumioScanPart`][jumioscanpart] by calling [`currentScanPart?.start()`][startscanpart].
 
@@ -1251,6 +1307,8 @@ In any case, your use of this Software is subject to the terms and conditions th
 [jumiofileattacher]: https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.views/-jumio-file-attacher/index.html
 [jumioscanpart]: https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.scanpart/-jumio-scan-part/index.html
 [jumiomultipart]: https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-credential-part/-m-u-l-t-i-p-a-r-t/index.html
+[jumioadditionalpart]: https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-credential-part/-a-d-d-i-t-i-o-n-a-l_-p-a-r-t/index.html
+[jumioadditionalpart-pagenumber]: https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.scanpart/-jumio-additional-part/page-number.html
 [jumioscanmode]: https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-mode/index.html
 [jumioconsenttype]: https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-consent-type/index.html
 [jumioconsentitem]: https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.consent/-jumio-consent-item/index.html

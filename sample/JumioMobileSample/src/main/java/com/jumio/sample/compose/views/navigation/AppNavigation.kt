@@ -12,6 +12,9 @@ sealed class AppNavigation {
 	data object Consent : AppNavigation()
 
 	@Serializable
+	data object Location : AppNavigation()
+
+	@Serializable
 	data object Scan : AppNavigation()
 
 	@Serializable

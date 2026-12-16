@@ -94,16 +94,18 @@ Depending on your specific needs, you may want to strip out unused functionality
 
 The following table shows a range of different product configurations with the size and modules that are linked for it. These measurements reflect the extra size that Jumio components add to your app download size and are based on our [sample application](../sample/JumioMobileSample/).
 
-| Product Configuration                        |   Size   |                                              Modules                                              |
-| :------------------------------------------- |:--------:| :-----------------------------------------------------------------------------------------------: |
-| Base                                         | 1.39 MB  |                                               core                                                |
-| Base + Autocapture                           | 3.38 MB  |                                          core, docfinder                                          |
-| Base + Autocapture, Barcode-Vision           | 3.69 MB  |                                  core, docfinder, barcode-mlkit                                   |
-| Base + Autocapture, Barcode-Vision, Liveness | 6.32 MB  |                                core, docfinder, barcode, liveness                                 |
-| Base + Autocapture, Barcode-Vision, NFC      | 7.37 MB  |                                   core, docfinder, barcode, nfc                                   |
-| All (Custom UI only)                         | 10.17 MB |             core, docfinder, barcode-mlkit, nfc, digital-identity, camerax, liveness              |
-| Base + Autocapture, Default UI               | 4.63 MB  |                                    core, docfinder, defaultui                                     |
-| All (with Default UI)                        | 11.36 MB |       core, docfinder, barcode-mlkit, nfc, digital-identtity, camerax, defaultui, liveness        |
+| Product Configuration                        |  Size   |                                       Modules                                        |
+|:---------------------------------------------|:-------:|:------------------------------------------------------------------------------------:|
+| Base                                         | 1.45 MB |                                         core                                         |
+| Base + Autocapture                           | 3.45 MB |                                   core, docfinder                                    |
+| Base + Liveness                              | 5.29 MB |                                    core, liveness                                    |
+| Base + Autocapture, Barcode-Vision           | 4.00 MB |                            core, docfinder, barcode-mlkit                            |
+| Base + Autocapture, Barcode-Vision, Liveness | 6.08 MB |                          core, docfinder, barcode, liveness                          |
+| Base + Autocapture, Barcode-Vision, NFC      | 6.55 MB |                            core, docfinder, barcode, nfc                             |
+| All (Custom UI only)                         | 8.96 MB |       core, docfinder, barcode-mlkit, nfc, digital-identity, camerax, liveness       |
+| Base + Autocapture, Default UI               | 4.55 MB |                              core, docfinder, defaultui                              |
+| Base + Liveness, Default UI                  | 6.39 MB |                              core, liveness, defaultui                               |
+| All (with Default UI)                        | 9.95 MB | core, docfinder, barcode-mlkit, nfc, digital-identtity, camerax, defaultui, liveness |
 
 ⚠️&nbsp;__Note:__ The size values in the table above depict the decompressed install size required on a device and are comparable to the estimated Play Store files size. The size value might vary by a few percent, depending on the actual device used. All sizes are calculated based on a build of our sample application using arm64 architecture, english translations and xxhdpi screen resolution.
 
@@ -346,7 +348,7 @@ A [quick guide to commonly used abbreviations](integration_glossary.md) througho
 
 ## Google Play Store Prominent Disclosure
 
-Some parts of the SDK might require prominent disclosure - please see the [Privacy Notice](integration_guide.md#privacy-notice) section in the Integration Guide for further details
+Some parts of the SDK might require prominent disclosure - please see the [Privacy Notice](integration_guide.md#privacy-notice) section in the Integration Guide for further details. This also applies to the collection of the approximate location, see [Location Collection](integration_guide.md#location-collection).
 
 ## Packaging Options
 

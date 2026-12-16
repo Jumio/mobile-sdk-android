@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Biometrie-Daten werden analysiert</string>
 	<string name="jumio_brazil_cnh_subtitle">Um mit dem Hochladen fortzufahren, achten Sie darauf, dass Sie ein PDF des digitalen Führerscheins aus der offiziellen Regierungsanwendung [({Carteira Digital de Trânsito})] heruntergeladen haben.</string>
 	<string name="jumio_brazil_cnh_upload_button">Eine CNH Digital-PDF hochladen</string>
+	<string name="jumio_bsn_scan_capture_page">Erfassen Sie die Seite mit dem QR-Code</string>
+	<string name="jumio_bsn_scan_turn_page">Blättern Sie zur Seite mit dem QR-Code</string>
 	<string name="jumio_button">Schaltfläche</string>
+	<string name="jumio_button_allow">Zulassen</string>
 	<string name="jumio_button_cancel">Beenden</string>
 	<string name="jumio_button_continue">Weiter</string>
+	<string name="jumio_button_not_now">Jetzt nicht</string>
+	<string name="jumio_button_open_settings">Einstellungen öffnen</string>
 	<string name="jumio_button_retry">Erneut versuchen</string>
 	<string name="jumio_change_issuing_country">Ausstellungsland ändern</string>
 	<string name="jumio_choose_file_location">Dateispeicherort auswählen</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Auf dem Bild sind Spiegelungen</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Machen Sie ein Foto von der Rückseite Ihres Dokuments</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Die Rückseite Ihres Dokuments fehlt</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Stellen Sie sicher, dass der vollständige Barcode sichtbar, scharf und blendfrei ist.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Machen Sie ein Foto von der Vorderseite Ihres Dokuments</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Die Vorderseite Ihres Dokuments fehlt</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Das Bild Ihres Dokuments zeigt nicht die für die Verifizierung erforderlichen Informationen an</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Zu viel Licht</string>
 	<string name="jumio_face_reject_title_too_dark">Zu dunkel</string>
 	<string name="jumio_face_reject_title_too_much_movement">Zu starke Bewegungen</string>
+	<string name="jumio_geolocation_determine_your_current_location">Wir müssen Ihren aktuellen Standort zu Verifizierungszwecken ermitteln.</string>
+	<string name="jumio_geolocation_disclosure_statement">Der Jumio-Service muss Ihren aktuellen Standort zum Zweck der Identitätsprüfung und Betrugsprävention ermitteln</string>
+	<string name="jumio_geolocation_error_header">Standortzugriff erlauben</string>
+	<string name="jumio_geolocation_settings">Um mit der Verifizierung fortzufahren, öffnen Sie Ihre App-Einstellungen und lassen Sie den Standortzugriff zu</string>
 	<string name="jumio_id_confirm_button_confirm">Bestätigen</string>
 	<string name="jumio_id_confirm_button_retry">Wiederholen</string>
 	<string name="jumio_id_confirm_paragraph">Stellen Sie sicher, dass die Details klar sichtbar und lesbar sind</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Optimiertes Scannen für bessere Geräteleistung</string>
 	<string name="jumio_id_scan_manual">Machen Sie ein Foto Ihres Dokuments</string>
 	<string name="jumio_id_scan_manual_tips">Stellen Sie sicher, dass Sie das gesamte Dokument erfassen</string>
-	<string name="jumio_id_scan_prompt_analyzing">Das Bild wird analysiert…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Abgeschlossen!</string>
 	<string name="jumio_id_scan_prompt_captured">Erfasst</string>
 	<string name="jumio_id_scan_prompt_center_id">Zentrieren Sie Ihr Dokument</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Auf die RÜCKSEITE wechseln</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Ausweis parallel halten</string>
 	<string name="jumio_id_scan_prompt_hold_still">Bitte ruhig halten …</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Bitte gerade halten …</string>
 	<string name="jumio_id_scan_prompt_move_closer">Bitte näher an die Kamera bewegen</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Erneut versuchen</string>
 	<string name="jumio_id_scan_tips_focusing">Stellen Sie sicher, dass das Foto scharfgestellt ist</string>
 	<string name="jumio_id_scan_tips_glare">Vermeiden Sie Reflexionen und Blendung</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Halten Sie Ihren Ausweis parallel zur Kamera</string>
 	<string name="jumio_id_scan_tips_lighting">Machen Sie keine Fotos im Dunkeln</string>
 	<string name="jumio_id_scan_tips_placing">Legen Sie den Ausweis auf eine flache Oberfläche</string>
 	<string name="jumio_id_scan_tips_title">Tipps</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Wir müssen Ihr Gesicht scannen, um Ihre Identität zu überprüfen und sicherzustellen, dass Sie eine echte Person sind.</string>
 	<string name="jumio_loaders_almost_there">Fast geschafft…</string>
 	<string name="jumio_loaders_finishing_up">Wird abgeschlossen…</string>
+	<string name="jumio_loaders_geolocation">Wir müssen Ihren aktuellen Standort zu Verifizierungszwecken ermitteln…</string>
 	<string name="jumio_loaders_starting_camera">Kamera wird gestartet…</string>
 	<string name="jumio_loaders_success">Erfolgreich</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Das dauert einen Moment</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Ausweistyp auswählen</string>
 	<string name="jumio_selfiedone_ID_Found">Ausweis gefunden</string>
 	<string name="jumio_selfiedone_continue">Weiter</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Wenn Sie Ihre Identität bereits bei einem unserer Kunden verifiziert haben, können wir möglicherweise ein von Ihnen zuvor bereitgestelltes Ausweisdokument verwenden.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Wenn Sie Ihre Identität bereits mit Jumio verifiziert haben, können wir möglicherweise ein von Ihnen zuvor bereitgestelltes Ausweisdokument verwenden.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Wählen Sie eine schnellere Verifizierung</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Nein, Ausweis manuell scannen</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Ausweis manuell scannen</string>

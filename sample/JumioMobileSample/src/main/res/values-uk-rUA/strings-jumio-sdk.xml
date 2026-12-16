@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Триває аналіз біометричних даних</string>
 	<string name="jumio_brazil_cnh_subtitle">Щоб продовжити завантаження, переконайтеся, що ви завантажили PDF-файл цифрових водійських прав з офіційного урядового застосунку [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Завантажити CNH Digital PDF</string>
+	<string name="jumio_bsn_scan_capture_page">Сфотографуйте сторінку з QR-кодом</string>
+	<string name="jumio_bsn_scan_turn_page">Перегорніть на сторінку з QR-кодом</string>
 	<string name="jumio_button">Кнопка</string>
+	<string name="jumio_button_allow">Дозволити</string>
 	<string name="jumio_button_cancel">Скасувати</string>
 	<string name="jumio_button_continue">Продовжити</string>
+	<string name="jumio_button_not_now">Не зараз</string>
+	<string name="jumio_button_open_settings">Відкрити налаштування</string>
 	<string name="jumio_button_retry">Повторити спробу</string>
 	<string name="jumio_change_issuing_country">Змінити країну видачі</string>
 	<string name="jumio_choose_file_location">Виберіть розташування файлу</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">На зображенні є відблиски</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Сфотографуйте зворотну сторону документа</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Зворотна сторона вашого документа відсутня</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Переконайтеся, що штрих-код видно повністю, він чіткий і на ньому немає відблисків.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Сфотографуйте лицеву сторону документа</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Лицева сторона вашого документа відсутня</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">На зображенні вашого документа немає деталей, необхідних для перевірки</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Занадто багато світла</string>
 	<string name="jumio_face_reject_title_too_dark">Занадто темно</string>
 	<string name="jumio_face_reject_title_too_much_movement">Занадто багато руху</string>
+	<string name="jumio_geolocation_determine_your_current_location">Нам потрібно визначити ваше поточне місцезнаходження для цілей верифікації.</string>
+	<string name="jumio_geolocation_disclosure_statement">Сервісу Jumio потрібно визначити ваше поточне місцезнаходження для перевірки особи та запобігання шахрайству</string>
+	<string name="jumio_geolocation_error_header">Дозволити доступ до геолокації</string>
+	<string name="jumio_geolocation_settings">Щоб продовжити перевірку, відкрийте налаштування програми та дозвольте доступ до геоданих</string>
 	<string name="jumio_id_confirm_button_confirm">Підтвердити</string>
 	<string name="jumio_id_confirm_button_retry">Перезняти</string>
 	<string name="jumio_id_confirm_paragraph">Переконайтеся, що деталі чіткі та розбірливі</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Сканування оптимізовано для кращої продуктивності пристрою</string>
 	<string name="jumio_id_scan_manual">Сфотографуйте ваш документ</string>
 	<string name="jumio_id_scan_manual_tips">Переконайтеся, що ви захопили весь документ</string>
-	<string name="jumio_id_scan_prompt_analyzing">Аналіз зображення…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Готово!</string>
 	<string name="jumio_id_scan_prompt_captured">Знято</string>
 	<string name="jumio_id_scan_prompt_center_id">Розташуйте документ по центру</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Повернути ЗВОРОТНИМ боком</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Тримайте документ паралельно</string>
 	<string name="jumio_id_scan_prompt_hold_still">Не рухайтесь…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Тримайтесь рівно</string>
 	<string name="jumio_id_scan_prompt_move_closer">Підсуньтесь ближче</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Повторити спробу</string>
 	<string name="jumio_id_scan_tips_focusing">Переконайтеся, що фотографія у фокусі</string>
 	<string name="jumio_id_scan_tips_glare">Уникайте відбиття та відблисків</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Тримайте документ паралельно камері</string>
 	<string name="jumio_id_scan_tips_lighting">Не фотографуйте в темряві</string>
 	<string name="jumio_id_scan_tips_placing">Покладіть документ, що посвідчує особу, на рівну поверхню</string>
 	<string name="jumio_id_scan_tips_title">Поради</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Нам потрібно просканувати ваше обличчя, щоб підтвердити вашу особу та переконатися, що ви реальна людина.</string>
 	<string name="jumio_loaders_almost_there">Майже готово…</string>
 	<string name="jumio_loaders_finishing_up">Завершення…</string>
+	<string name="jumio_loaders_geolocation">Нам потрібно визначити ваше поточне місцезнаходження для верифікації…</string>
 	<string name="jumio_loaders_starting_camera">Запуск камери…</string>
 	<string name="jumio_loaders_success">Успішно</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Це займе деякий час</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Виберіть тип посвідчення особи</string>
 	<string name="jumio_selfiedone_ID_Found">Документ знайдено</string>
 	<string name="jumio_selfiedone_continue">Продовжити</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Якщо ви вже підтвердили свою особу в одного з наших клієнтів, можливо, ми зможемо використати наданий вами раніше документ, що посвідчує особу.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Якщо ви вже підтвердили свою особу за допомогою Jumio, можливо, ми зможемо використати наданий вами раніше документ, що посвідчує особу.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Оберіть швидшу верифікацію</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Ні, відсканувати документ вручну</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Сканувати документ вручну</string>

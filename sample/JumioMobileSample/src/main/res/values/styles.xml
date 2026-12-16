@@ -77,6 +77,9 @@
 		<item name="jumio_scanview_shutter_dark">#AC3D9A</item>
 		<item name="jumio_scanview_shutter_dark_pressed">#E0E011</item>
 
+		<item name="jumio_scanview_loadingbar_foreground">#AC3D9A</item>
+		<item name="jumio_scanview_loadingbar_background">#123cff</item>
+
 		<item name="jumio_loading_circle_plain">#FFCA28</item>
 		<item name="jumio_loading_circle_gradient_start">#04A7F3</item>
 		<item name="jumio_loading_circle_gradient_end">#033598</item>

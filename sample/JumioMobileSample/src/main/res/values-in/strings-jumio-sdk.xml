@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Menganalisis data biometrik</string>
 	<string name="jumio_brazil_cnh_subtitle">Untuk melanjutkan pengunggahan, pastikan Anda telah mengunduh PDF lisensi driver digital dari aplikasi resmi pemerintah [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Unggah PDF CNH Digital</string>
+	<string name="jumio_bsn_scan_capture_page">Ambil foto halaman dengan kode QR</string>
+	<string name="jumio_bsn_scan_turn_page">Buka halaman dengan kode QR</string>
 	<string name="jumio_button">Tombol</string>
+	<string name="jumio_button_allow">Izinkan</string>
 	<string name="jumio_button_cancel">Batal</string>
 	<string name="jumio_button_continue">Lanjutkan</string>
+	<string name="jumio_button_not_now">Tidak sekarang</string>
+	<string name="jumio_button_open_settings">Buka pengaturan</string>
 	<string name="jumio_button_retry">Coba lagi</string>
 	<string name="jumio_change_issuing_country">Ubah Negara Penerbit</string>
 	<string name="jumio_choose_file_location">Pilih lokasi file</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Gambar memiliki bayangan</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Ambil gambar sisi belakang dari dokumen Anda</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Sisi belakang dari dokumen Anda tidak ditemukan</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Pastikan seluruh kode batang terlihat, jelas, dan bebas dari pantulan cahaya.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Ambil gambar sisi depan dari dokumen Anda</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Sisi depan dari dokumen Anda tidak ditemukan</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Gambar dokumen Anda tidak menunjukkan detail yang diperlukan untuk verifikasi</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Terlalu terang</string>
 	<string name="jumio_face_reject_title_too_dark">Terlalu gelap</string>
 	<string name="jumio_face_reject_title_too_much_movement">Terlalu banyak gerakan</string>
+	<string name="jumio_geolocation_determine_your_current_location">Kami perlu menentukan lokasi Anda saat ini untuk tujuan verifikasi.</string>
+	<string name="jumio_geolocation_disclosure_statement">Layanan Jumio perlu menentukan lokasi Anda saat ini untuk tujuan verifikasi identitas dan pencegahan penipuan</string>
+	<string name="jumio_geolocation_error_header">Izinkan akses lokasi</string>
+	<string name="jumio_geolocation_settings">Untuk melanjutkan verifikasi, buka pengaturan aplikasi Anda dan izinkan akses lokasi</string>
 	<string name="jumio_id_confirm_button_confirm">Konfirmasi</string>
 	<string name="jumio_id_confirm_button_retry">Ambil lagi</string>
 	<string name="jumio_id_confirm_paragraph">Pastikan detail terlihat jelas dan dapat dibaca</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Pemindaian dioptimalkan untuk menghasilkan performa perangkat yang lebih baik</string>
 	<string name="jumio_id_scan_manual">Ambil foto dokumen Anda</string>
 	<string name="jumio_id_scan_manual_tips">Pastikan menangkap seluruh dokumen</string>
-	<string name="jumio_id_scan_prompt_analyzing">Menganalisis gambar…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Oke!</string>
 	<string name="jumio_id_scan_prompt_captured">Ditangkap</string>
 	<string name="jumio_id_scan_prompt_center_id">Posisikan dokumen Anda di tengah</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Balik ke sisi BELAKANG</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Jaga ID tetap sejajar</string>
 	<string name="jumio_id_scan_prompt_hold_still">Tahan terus…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Tegakkan badan</string>
 	<string name="jumio_id_scan_prompt_move_closer">Merapat</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Coba lagi</string>
 	<string name="jumio_id_scan_tips_focusing">Pastikan foto fokus</string>
 	<string name="jumio_id_scan_tips_glare">Hindari pantulan dan cahaya silau</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Pegang kartu identitas Anda sejajar dengan kamera</string>
 	<string name="jumio_id_scan_tips_lighting">Jangan ambil gambar dalam gelap</string>
 	<string name="jumio_id_scan_tips_placing">Letakkan dokumen ID di permukaan datar</string>
 	<string name="jumio_id_scan_tips_title">Tips</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Kami perlu memindai wajah Anda untuk memverifikasi identitas Anda dan memastikan bahwa Anda adalah orang sungguhan.</string>
 	<string name="jumio_loaders_almost_there">Hampir selesai…</string>
 	<string name="jumio_loaders_finishing_up">Menyelesaikan…</string>
+	<string name="jumio_loaders_geolocation">Kami perlu menentukan lokasi Anda saat ini untuk tujuan verifikasi…</string>
 	<string name="jumio_loaders_starting_camera">Memulai kamera…</string>
 	<string name="jumio_loaders_success">Berhasil</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Ini akan memakan waktu sebentar</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Pilih jenis tanda pengenal</string>
 	<string name="jumio_selfiedone_ID_Found">ID ditemukan</string>
 	<string name="jumio_selfiedone_continue">Lanjutkan</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Jika Anda telah memverifikasi identitas Anda dengan salah satu pelanggan kami, kami mungkin dapat menggunakan dokumen tanda pengenal yang Anda berikan sebelumnya.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Jika Anda telah memverifikasi identitas menggunakan Jumio, kami mungkin dapat menggunakan dokumen tanda pengenal yang Anda berikan sebelumnya.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Pilih Verifikasi yang Lebih Cepat</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Tidak, Pindai ID Secara Manual</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Pindai ID Secara Manual</string>

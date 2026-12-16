@@ -51,6 +51,8 @@
 	<string name="retry">Retry</string>
 	<string name="credentials">Credentials</string>
 	<string name="flip_document">FLIP DOCUMENT</string>
+	<string name="capture_additional_page">CAPTURE ADDITIONAL PAGE</string>
+	<string name="capture_additional_page_number">CAPTURE PAGE %1$d</string>
 	<string name="requirement">Requirements</string>
 	<string name="select_file">Select a file</string>
 	<string name="nfc_scan_finished">NFC Scan Finished</string>
@@ -80,6 +82,11 @@
 	<string name="custom_file" translatable="false">File</string>
 	<string name="custom_acquire_mode" translatable="false">Set AcquireMode</string>
 	<string name="custom_consented" translatable="false">Consented</string>
+	<string name="custom_request_permission" translatable="false">Request Permission</string>
+	<string name="custom_start_locating" translatable="false">Start Locating</string>
+	<string name="custom_location_title" translatable="false">This workflow collects your approximate location</string>
+	<string name="custom_location_state" translatable="false">Location state: %1$s</string>
+	<string name="custom_start_credential" translatable="false">Start credential</string>
 	<string name="custom_addon_scan_part" translatable="false">Addon Scan Part</string>
 	<string name="custom_addon_init" translatable="false">Init</string>
 	<string name="custom_extraction" translatable="false">Extraction</string>
@@ -111,4 +118,17 @@
 	<string name="jumio_nfc_button_skip">Skip</string>
 
 	<string name="jumio_choose_faster_verification">Choose faster verification</string>
+
+	<string name="location_disclosure_title">Allow location Access</string>
+	<string name="location_disclosure_message">Jumio collects precise location data to support identity verification, assess location-related risks, and help prevent fraud, even when the app is closed or not in use.</string>
+	<string name="location_disclosure_accept">Allow</string>
+	<string name="location_disclosure_decline">Not now</string>
+	<string name="location_settings_title">Location permission required</string>
+	<string name="location_settings_message">The location permission was denied. To continue, allow the approximate location for this app in the app settings.</string>
+	<string name="location_settings_open">Open settings</string>
+	<string name="location_settings_cancel">Not now</string>
+	<string name="location_off_title">No location access</string>
+	<string name="location_off_message">Device location is turned off. Turn it on so your approximate location can be determined to continue.</string>
+	<string name="location_off_turn_on">Turn on location</string>
+	<string name="location_off_close">Close</string>
 </resources>

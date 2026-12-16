@@ -28,7 +28,6 @@ import com.jumio.sample.compose.theme.Primary
 import com.jumio.sample.compose.theme.spacing
 import com.jumio.sample.compose.views.atoms.PrimaryButton
 import com.jumio.sample.xml.MainActivity
-
 class MainActivity : ComponentActivity() {
 
 	override fun onCreate(savedInstanceState: Bundle?) {

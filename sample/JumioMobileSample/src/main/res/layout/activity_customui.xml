@@ -339,6 +339,45 @@
 					android:text="@string/custom_consented" />
 			</LinearLayout>
 
+			<LinearLayout
+				android:id="@+id/locationLayout"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:background="@color/jumio_grey150"
+				android:orientation="vertical"
+				android:paddingStart="@dimen/jumio_activity_horizontal_margin"
+				android:paddingEnd="@dimen/jumio_activity_horizontal_margin"
+				android:visibility="gone">
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/requestPermissionButton"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/custom_location_margin"
+					android:text="@string/custom_request_permission" />
+
+				<androidx.core.locationbutton.LocationButton
+					android:id="@+id/locationButton"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/custom_location_margin"
+					android:textColor="?attr/jumio_primary_button_foreground"
+					android:visibility="gone"
+					app:backgroundColor="?attr/jumio_primary_button_background"
+					app:cornerRadius="@dimen/custom_location_button_corner_radius"
+					app:iconTint="?attr/jumio_primary_button_foreground"
+					app:locationButtonTextType="share_precise_location"
+					app:strokeColor="?attr/jumio_primary_button_outline"
+					app:strokeWidth="@dimen/custom_location_button_stroke_width" />
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/startLocatingButton"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginVertical="@dimen/custom_location_margin"
+					android:text="@string/custom_start_locating" />
+			</LinearLayout>
+
 
 			<androidx.constraintlayout.widget.ConstraintLayout
 				android:id="@+id/addonControls"

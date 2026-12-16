@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Biometrikus adatok elemzése</string>
 	<string name="jumio_brazil_cnh_subtitle">A feltöltés folytatásához feltétlenül töltsön le egy PDF-formátumú digitális járművezetői engedélyt a hivatalos kormányzati alkalmazásból [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">CNH Digital PDF feltöltése</string>
+	<string name="jumio_bsn_scan_capture_page">Fényképezze le a QR-kódot tartalmazó oldalt</string>
+	<string name="jumio_bsn_scan_turn_page">Lapozzon a QR-kódos oldalra</string>
 	<string name="jumio_button">Gomb</string>
+	<string name="jumio_button_allow">Engedélyezés</string>
 	<string name="jumio_button_cancel">Mégse</string>
 	<string name="jumio_button_continue">Tovább</string>
+	<string name="jumio_button_not_now">Most nem</string>
+	<string name="jumio_button_open_settings">Beállítások megnyitása</string>
 	<string name="jumio_button_retry">Újra próbálkozás</string>
 	<string name="jumio_change_issuing_country">Kiállító ország módosítása</string>
 	<string name="jumio_choose_file_location">Fájl helyének kiválasztása</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">A kép tükröződik</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Készítsen egy fényképet a dokumentum hátoldaláról</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">A dokumentum hátoldala hiányzik</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Ügyeljen arra, hogy a teljes vonalkód látható, éles és csillogásmentes legyen.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Készítsen egy fényképet a dokumentum elülső oldaláról</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">A dokumentum elülső oldala hiányzik</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">A dokumentumban lévő fényképen nem látszanak az ellenőrzéshez szükséges adatok</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Túl sok fény</string>
 	<string name="jumio_face_reject_title_too_dark">Túl sötét</string>
 	<string name="jumio_face_reject_title_too_much_movement">Túl sokat mozog</string>
+	<string name="jumio_geolocation_determine_your_current_location">Ellenőrzés céljából meg kell határoznunk jelenlegi tartózkodási helyét.</string>
+	<string name="jumio_geolocation_disclosure_statement">A Jumio szolgáltatásnak személyazonosság-ellenőrzés és csalásmegelőzés céljából meg kell határoznia az Ön jelenlegi tartózkodási helyét</string>
+	<string name="jumio_geolocation_error_header">Helyhozzáférés engedélyezése</string>
+	<string name="jumio_geolocation_settings">Az ellenőrzés folytatásához nyissa meg az alkalmazás beállításait, és engedélyezze a helyhozzáférést</string>
 	<string name="jumio_id_confirm_button_confirm">Megerősítés</string>
 	<string name="jumio_id_confirm_button_retry">Újra készítés</string>
 	<string name="jumio_id_confirm_paragraph">Ügyeljen arra, hogy az adatok tisztán láthatók és olvashatók-e.</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">A szkennelés optimalizálása az eszköz jobb teljesítménye érdekében</string>
 	<string name="jumio_id_scan_manual">Készítsen fényképet a dokumentumról</string>
 	<string name="jumio_id_scan_manual_tips">Ügyeljen arra, hogy a teljes dokumentumot rögzítse</string>
-	<string name="jumio_id_scan_prompt_analyzing">A kép elemzése…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Megvan!</string>
 	<string name="jumio_id_scan_prompt_captured">Lefényképezve</string>
 	<string name="jumio_id_scan_prompt_center_id">Igazítsa középre a dokumentumot</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Fordítsa át a HÁTULSÓ oldalára</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Tartsa párhuzamosan az igazolványt</string>
 	<string name="jumio_id_scan_prompt_hold_still">Tartsa mozdulatanul…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Tartsa egyenesen</string>
 	<string name="jumio_id_scan_prompt_move_closer">Mozgassa közelebb</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Újra próbálkozás</string>
 	<string name="jumio_id_scan_tips_focusing">Fókuszáljon a fényképre</string>
 	<string name="jumio_id_scan_tips_glare">Kerülje a tükröződést és a csillogást</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Tartsa igazolványát a kamerával párhuzamosan</string>
 	<string name="jumio_id_scan_tips_lighting">Ne a sötétben készítsen képet</string>
 	<string name="jumio_id_scan_tips_placing">Helyezze az igazolványt egy sík felületre</string>
 	<string name="jumio_id_scan_tips_title">Tippek</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Be kell szkennelnünk az arcát a személyazonossága ellenőrzéséhez, illetve annak megerősítéséhez, hogy Ön valódi személy.</string>
 	<string name="jumio_loaders_almost_there">Majdnem kész…</string>
 	<string name="jumio_loaders_finishing_up">Befejezés…</string>
+	<string name="jumio_loaders_geolocation">Ellenőrzés céljából meg kell határoznunk az Ön jelenlegi tartózkodási helyét…</string>
 	<string name="jumio_loaders_starting_camera">Kamera indítása…</string>
 	<string name="jumio_loaders_success">Sikeres</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Ez egy kis időbe telik</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Válassza ki a személyazonosító okmány típusát</string>
 	<string name="jumio_selfiedone_ID_Found">Személyazonosító okmány megtalálva</string>
 	<string name="jumio_selfiedone_continue">Folytatás</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Ha már igazolta személyazonosságát valamelyik ügyfelünknél, előfordulhat, hogy fel tudjuk használni egy korábban megadott azonosító okmányát.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Ha már igazolta személyazonosságát a Jumio segítségével, előfordulhat, hogy fel tudjuk használni egy korábban megadott azonosító okmányát.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Válasszon gyorsabb hitelesítést</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Nem, okmány beolvasása manuálisan</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Igazolvány manuális beolvasása</string>

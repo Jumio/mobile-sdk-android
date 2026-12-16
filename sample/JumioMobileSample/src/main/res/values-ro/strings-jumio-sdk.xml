@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Sunt analizate datele biometrice</string>
 	<string name="jumio_brazil_cnh_subtitle">Pentru a continua cu încărcarea, asigurați-vă că ați descărcat un permis de conducere digital în format PDF din aplicația oficială a guvernului [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Încărcați CNH Digital în format PDF</string>
+	<string name="jumio_bsn_scan_capture_page">Fotografiați pagina cu codul QR</string>
+	<string name="jumio_bsn_scan_turn_page">Întoarceți la pagina cu codul QR</string>
 	<string name="jumio_button">Buton</string>
+	<string name="jumio_button_allow">Permiteți</string>
 	<string name="jumio_button_cancel">Anulare</string>
 	<string name="jumio_button_continue">Continuare</string>
+	<string name="jumio_button_not_now">Nu acum</string>
+	<string name="jumio_button_open_settings">Deschideți setările</string>
 	<string name="jumio_button_retry">Încercați din nou</string>
 	<string name="jumio_change_issuing_country">Schimbați țara emitentă</string>
 	<string name="jumio_choose_file_location">Alegeți locația fișierului</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Imaginea are reflexii</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Fotografiați partea verso a documentului dumneavoastră</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Partea verso a documentului dumneavoastră lipsește</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Asigurați-vă că întregul cod de bare este vizibil, clar și fără reflexii.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Fotografiați partea din față a documentului dumneavoastră</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Partea din față a documentului dumneavoastră lipsește</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Imaginea transmisă nu prezintă datele documentului dvs. care sunt necesare pentru verificare.</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Prea multă lumină</string>
 	<string name="jumio_face_reject_title_too_dark">Prea întunecat</string>
 	<string name="jumio_face_reject_title_too_much_movement">Prea multă mișcare</string>
+	<string name="jumio_geolocation_determine_your_current_location">Trebuie să vă determinăm locația actuală în scopuri de verificare.</string>
+	<string name="jumio_geolocation_disclosure_statement">Serviciul Jumio trebuie să determine locația dvs. actuală în scopul verificării identității și al prevenirii fraudelor</string>
+	<string name="jumio_geolocation_error_header">Permiteți accesul la locație</string>
+	<string name="jumio_geolocation_settings">Pentru a continua verificarea, deschideți setările aplicației și permiteți accesul la locație</string>
 	<string name="jumio_id_confirm_button_confirm">Confirmare</string>
 	<string name="jumio_id_confirm_button_retry">Relua</string>
 	<string name="jumio_id_confirm_paragraph">Asigurați-vă că datele sunt vizibile și lizibile</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Scanare optimizată pentru o performanță mai bună a dispozitivului</string>
 	<string name="jumio_id_scan_manual">Faceți o poză documentului</string>
 	<string name="jumio_id_scan_manual_tips">Asigurați-vă că ați capturat întregul document</string>
-	<string name="jumio_id_scan_prompt_analyzing">Analizând imaginea…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Realizat!</string>
 	<string name="jumio_id_scan_prompt_captured">Capturat</string>
 	<string name="jumio_id_scan_prompt_center_id">Încadrați-vă documentul</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Întoarceți pe PARTEA SPATE</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Țineți documentul paralel</string>
 	<string name="jumio_id_scan_prompt_hold_still">Țineți nemișcat…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Țineți drept</string>
 	<string name="jumio_id_scan_prompt_move_closer">Apropiați</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Încercați din nou</string>
 	<string name="jumio_id_scan_tips_focusing">Asigurați-vă că fotografia este focalizată</string>
 	<string name="jumio_id_scan_tips_glare">Evitați reflexiile și lumina puternică</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Țineți actul de identitate paralel cu camera</string>
 	<string name="jumio_id_scan_tips_lighting">Nu faceți fotografia pe întuneric</string>
 	<string name="jumio_id_scan_tips_placing">Așezați actul de identitate pe o suprafață plană</string>
 	<string name="jumio_id_scan_tips_title">Sfaturi</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Trebuie să vă scanăm fața pentru a vă verifica identitatea și a ne asigura că sunteți o persoană reală.</string>
 	<string name="jumio_loaders_almost_there">Aproape gata…</string>
 	<string name="jumio_loaders_finishing_up">Se finalizează…</string>
+	<string name="jumio_loaders_geolocation">Trebuie să vă determinăm locația actuală în scopuri de verificare…</string>
 	<string name="jumio_loaders_starting_camera">Pornire cameră…</string>
 	<string name="jumio_loaders_success">Succes</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Acest proces va dura un moment</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Selectați tipul actului de identitate</string>
 	<string name="jumio_selfiedone_ID_Found">Document de identitate găsit</string>
 	<string name="jumio_selfiedone_continue">Continuă</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Dacă v-ați verificat deja identitatea cu unul dintre clienții noștri, este posibil să putem utiliza un act de identitate pe care l-ați furnizat anterior.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Dacă v-ați verificat deja identitatea folosind Jumio, este posibil să putem utiliza un act de identitate pe care l-ați furnizat anterior.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Alegeți o verificare mai rapidă</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Nu, scanează documentul manual</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Scanați actul de identitate manual</string>

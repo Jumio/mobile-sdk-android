@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Analyzing biometric data</string>
 	<string name="jumio_brazil_cnh_subtitle">To proceed with the upload, make sure you have downloaded a digital driver’s license PDF from the official government application [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Upload a CNH Digital PDF</string>
+	<string name="jumio_bsn_scan_capture_page">Capture the page with the QR code</string>
+	<string name="jumio_bsn_scan_turn_page">Turn to the page with the QR code</string>
 	<string name="jumio_button">Button</string>
+	<string name="jumio_button_allow">Allow</string>
 	<string name="jumio_button_cancel">Cancel</string>
 	<string name="jumio_button_continue">Continue</string>
+	<string name="jumio_button_not_now">Not now</string>
+	<string name="jumio_button_open_settings">Open settings</string>
 	<string name="jumio_button_retry">Try again</string>
 	<string name="jumio_change_issuing_country">Change Issuing Country</string>
 	<string name="jumio_choose_file_location">Choose file location</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">The image has reflections</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Capture an image of the back side of your document</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">The back side of your document is missing</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Make sure the full barcode is visible, clear and free of glare</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Capture an image of the front side of your document</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">The front side of your document is missing</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">The image of your document does not show the details required for verification</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Too much light</string>
 	<string name="jumio_face_reject_title_too_dark">Too dark</string>
 	<string name="jumio_face_reject_title_too_much_movement">Too much movement</string>
+	<string name="jumio_geolocation_determine_your_current_location">We need to determine your current location for verification purposes</string>
+	<string name="jumio_geolocation_disclosure_statement">The Jumio service needs to determine your current location for the purpose of identity verification and fraud prevention</string>
+	<string name="jumio_geolocation_error_header">Allow location access</string>
+	<string name="jumio_geolocation_settings">To continue verification, open your app settings and allow location access</string>
 	<string name="jumio_id_confirm_button_confirm">Confirm</string>
 	<string name="jumio_id_confirm_button_retry">Retake</string>
 	<string name="jumio_id_confirm_paragraph">Make sure the details are clearly visible and readable</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Scanning optimized for better device performance</string>
 	<string name="jumio_id_scan_manual">Take a photo of your document</string>
 	<string name="jumio_id_scan_manual_tips">Make sure to capture the whole document</string>
-	<string name="jumio_id_scan_prompt_analyzing">Analyzing the image…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Got it!</string>
 	<string name="jumio_id_scan_prompt_captured">Captured</string>
 	<string name="jumio_id_scan_prompt_center_id">Center your document</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Flip to the BACK side</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Keep ID parallel</string>
 	<string name="jumio_id_scan_prompt_hold_still">Hold still…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Hold straight</string>
 	<string name="jumio_id_scan_prompt_move_closer">Move closer</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Try again</string>
 	<string name="jumio_id_scan_tips_focusing">Make sure photo is in focus</string>
 	<string name="jumio_id_scan_tips_glare">Avoid reflections and glare</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Keep your ID parallel to the camera</string>
 	<string name="jumio_id_scan_tips_lighting">Do not take picture in the dark</string>
 	<string name="jumio_id_scan_tips_placing">Place ID on a flat surface</string>
 	<string name="jumio_id_scan_tips_title">Tips</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">We need to take a scan of your face to verify your identity and that you are a real person</string>
 	<string name="jumio_loaders_almost_there">Almost there…</string>
 	<string name="jumio_loaders_finishing_up">Finishing up…</string>
+	<string name="jumio_loaders_geolocation">We need to determine your current location for verification purposes…</string>
 	<string name="jumio_loaders_starting_camera">Starting camera…</string>
 	<string name="jumio_loaders_success">Success</string>
 	<string name="jumio_loaders_this_will_take_a_moment">This will take a moment</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Select ID type</string>
 	<string name="jumio_selfiedone_ID_Found">ID Found</string>
 	<string name="jumio_selfiedone_continue">Continue</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">If you have already verified your identity with one of our customers, we may be able to use an ID document you previously provided</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">If you have already verified your identity using Jumio, we may be able to use your previous ID document</string>
 	<string name="jumio_selfiedone_faster_verification_title">Choose Faster Verification</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">No, Scan ID Manually</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Scan ID Manually</string>

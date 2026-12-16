@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Analiza danych biometrycznych</string>
 	<string name="jumio_brazil_cnh_subtitle">Przed przesłaniem dokumentu upewnij się, że plik PDF cyfrowego prawa jazdy został pobrany z oficjalnej aplikacji rządowej [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Załaduj profil cyfrowy CNH w pliku PDF</string>
+	<string name="jumio_bsn_scan_capture_page">Zrób zdjęcie strony z kodem QR</string>
+	<string name="jumio_bsn_scan_turn_page">Przewróć na stronę z kodem QR</string>
 	<string name="jumio_button">Przycisk</string>
+	<string name="jumio_button_allow">Zezwól</string>
 	<string name="jumio_button_cancel">Anuluj</string>
 	<string name="jumio_button_continue">Kontynuuj</string>
+	<string name="jumio_button_not_now">Nie teraz</string>
+	<string name="jumio_button_open_settings">Otwórz ustawienia</string>
 	<string name="jumio_button_retry">Spróbuj ponownie</string>
 	<string name="jumio_change_issuing_country">Zmień kraj wydania</string>
 	<string name="jumio_choose_file_location">Wybierz lokalizację pliku</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Obraz ma odbicia</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Zrób zdjęcie tylnej strony dokumentu</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Brakuje tylnej strony dokumentu</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Upewnij się, że cały kod kreskowy jest widoczny, ostry i nie ma na nim odblasków.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Zrób zdjęcie przedniej strony dokumentu</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Brakuje przedniej strony dokumentu</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Obraz dokumentu nie zawiera szczegółów wymaganych do weryfikacji</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Zbyt dużo światła</string>
 	<string name="jumio_face_reject_title_too_dark">Zbyt ciemno</string>
 	<string name="jumio_face_reject_title_too_much_movement">Zbyt dużo ruchu</string>
+	<string name="jumio_geolocation_determine_your_current_location">W celu weryfikacji musimy ustalić Twoją obecną lokalizację.</string>
+	<string name="jumio_geolocation_disclosure_statement">Usługa Jumio musi określić Twoją bieżącą lokalizację w celu weryfikacji tożsamości i zapobiegania oszustwom</string>
+	<string name="jumio_geolocation_error_header">Zezwól na dostęp do lokalizacji</string>
+	<string name="jumio_geolocation_settings">Aby kontynuować weryfikację, otwórz ustawienia aplikacji i zezwól na dostęp do lokalizacji</string>
 	<string name="jumio_id_confirm_button_confirm">Potwierdź</string>
 	<string name="jumio_id_confirm_button_retry">Ponów</string>
 	<string name="jumio_id_confirm_paragraph">Upewnij się, że szczegóły są wyraźnie widoczne i czytelne</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Skanowanie zoptymalizowane pod kątem lepszej wydajności urządzenia</string>
 	<string name="jumio_id_scan_manual">Zrób zdjęcie swojego dokumentu</string>
 	<string name="jumio_id_scan_manual_tips">Upewnij się, że uchwycono cały dokument</string>
-	<string name="jumio_id_scan_prompt_analyzing">Analiza obrazu…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Mamy to!</string>
 	<string name="jumio_id_scan_prompt_captured">Uchwycono</string>
 	<string name="jumio_id_scan_prompt_center_id">Wyśrodkuj swój dokument tożsamości</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Odwróć na TYŁ</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Trzymaj dokument równolegle</string>
 	<string name="jumio_id_scan_prompt_hold_still">Nie ruszaj kamerą…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Wyrównaj</string>
 	<string name="jumio_id_scan_prompt_move_closer">Przybliż</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Spróbuj ponownie</string>
 	<string name="jumio_id_scan_tips_focusing">Upewnij się, że zdjęcie jest ostre</string>
 	<string name="jumio_id_scan_tips_glare">Unikaj prześwietleń i odblasków</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Trzymaj dokument tożsamości równolegle do aparatu</string>
 	<string name="jumio_id_scan_tips_lighting">Nie rób zdjęcia w ciemności</string>
 	<string name="jumio_id_scan_tips_placing">Umieść dokument tożsamości na płaskiej powierzchni</string>
 	<string name="jumio_id_scan_tips_title">Wskazówki</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Musimy zeskanować Twoją twarz, aby zweryfikować Twoją tożsamość i potwierdzić, że jesteś prawdziwą osobą.</string>
 	<string name="jumio_loaders_almost_there">Prawie gotowe…</string>
 	<string name="jumio_loaders_finishing_up">Kończenie…</string>
+	<string name="jumio_loaders_geolocation">Musimy ustalić Twoją obecną lokalizację w celach weryfikacyjnych…</string>
 	<string name="jumio_loaders_starting_camera">Uruchamianie kamery…</string>
 	<string name="jumio_loaders_success">Sukces</string>
 	<string name="jumio_loaders_this_will_take_a_moment">To potrwa chwilę</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Wybierz typ dokumentu tożsamości</string>
 	<string name="jumio_selfiedone_ID_Found">Znaleziono dokument tożsamości</string>
 	<string name="jumio_selfiedone_continue">Kontynuuj</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Jeśli zweryfikowano już Twoją tożsamość u jednego z naszych klientów, być może będziemy mogli użyć wcześniej dostarczonego dokumentu tożsamości.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Jeśli Twoja tożsamość została już zweryfikowana za pomocą Jumio, być może będziemy mogli użyć wcześniej dostarczonego dokumentu tożsamości.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Wybierz szybszą weryfikację</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Nie, zeskanuj dokument ręcznie</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Zeskanuj dokument ręcznie</string>

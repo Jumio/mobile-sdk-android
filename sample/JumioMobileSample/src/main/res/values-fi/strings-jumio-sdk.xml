@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Biometrisia tietoja analysoidaan</string>
 	<string name="jumio_brazil_cnh_subtitle">Varmista, että olet ladannut digitaalisen ajokortin PDF-tiedoston valtion virallisesta sovelluksesta [({Carteira Digital de Trânsito})], jotta voit jatkaa lähettämistä</string>
 	<string name="jumio_brazil_cnh_upload_button">Lähetä CNH Digital -PDF</string>
+	<string name="jumio_bsn_scan_capture_page">Ota kuva sivusta, jossa on QR-koodi</string>
+	<string name="jumio_bsn_scan_turn_page">Käännä sivulle, jolla on QR-koodi</string>
 	<string name="jumio_button">Painike</string>
+	<string name="jumio_button_allow">Salli</string>
 	<string name="jumio_button_cancel">Peruuta</string>
 	<string name="jumio_button_continue">Jatka</string>
+	<string name="jumio_button_not_now">Ei nyt</string>
+	<string name="jumio_button_open_settings">Avaa asetukset</string>
 	<string name="jumio_button_retry">Yritä uudelleen</string>
 	<string name="jumio_change_issuing_country">Vaihda myöntäjämaa</string>
 	<string name="jumio_choose_file_location">Valitse tiedoston sijainti</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Kuvassa on heijastumia</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Ota kuva asiakirjan kääntöpuolesta</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Asiakirjan kääntöpuoli puuttuu</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Varmista, että viivakoodi näkyy kokonaan, on tarkka ja ettei siinä ole heijastuksia.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Ota kuva asiakirjan etupuolesta</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Asiakirjan etupuoli puuttuu</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Asiakirjan kuvassa ei näy kaikkia vahvistamiseen vaadittavia tietoja</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Liikaa valoa</string>
 	<string name="jumio_face_reject_title_too_dark">Liian pimeää</string>
 	<string name="jumio_face_reject_title_too_much_movement">Liikaa liikettä</string>
+	<string name="jumio_geolocation_determine_your_current_location">Meidän on määritettävä nykyinen sijaintisi vahvistustarkoituksia varten.</string>
+	<string name="jumio_geolocation_disclosure_statement">Jumio-palvelun on määritettävä nykyinen sijaintisi henkilöllisyyden todentamista ja petosten torjuntaa varten</string>
+	<string name="jumio_geolocation_error_header">Salli sijainnin käyttö</string>
+	<string name="jumio_geolocation_settings">Jatkaaksesi vahvistusta, avaa sovelluksen asetukset ja salli sijainnin käyttö</string>
 	<string name="jumio_id_confirm_button_confirm">Vahvista</string>
 	<string name="jumio_id_confirm_button_retry">Ota uudelleen</string>
 	<string name="jumio_id_confirm_paragraph">Varmista, että tiedot ovat selkeästi näkyvissä ja luettavissa</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Skannaus optimoitu laitteen parempaa suorituskykyä varten</string>
 	<string name="jumio_id_scan_manual">Ota valokuva asiakirjastasi</string>
 	<string name="jumio_id_scan_manual_tips">Varmista, että asiakirja näkyy kokonaisuudessaan</string>
-	<string name="jumio_id_scan_prompt_analyzing">Kuvaa analysoidaan…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Selvä!</string>
 	<string name="jumio_id_scan_prompt_captured">Tallennettu</string>
 	<string name="jumio_id_scan_prompt_center_id">Keskitä asiakirjasi</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Käännä KÄÄNTÖPUOLELLE</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Pidä henkilötodistus suorassa</string>
 	<string name="jumio_id_scan_prompt_hold_still">Pitele paikoillaan…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Pitele suorassa</string>
 	<string name="jumio_id_scan_prompt_move_closer">Siirrä lähemmäksi</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Yritä uudelleen</string>
 	<string name="jumio_id_scan_tips_focusing">Varmista, että kuva on tarkennettu</string>
 	<string name="jumio_id_scan_tips_glare">Vältä heijastuksia ja häikäisyä</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Pidä henkilöllisyystodistuksesi samansuuntaisena kameran kanssa</string>
 	<string name="jumio_id_scan_tips_lighting">Älä ota kuvaa hämärässä</string>
 	<string name="jumio_id_scan_tips_placing">Aseta henkilöllisyystodistus tasaiselle alustalle</string>
 	<string name="jumio_id_scan_tips_title">Vinkkejä</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Meidän täytyy skannata kasvosi vahvistaaksemme henkilöllisyytesi ja sen, että olet oikea henkilö.</string>
 	<string name="jumio_loaders_almost_there">Melkein valmista…</string>
 	<string name="jumio_loaders_finishing_up">Viimeistellään…</string>
+	<string name="jumio_loaders_geolocation">Meidän on selvitettävä nykyinen sijaintisi vahvistusta varten…</string>
 	<string name="jumio_loaders_starting_camera">Käynnistetään kameraa…</string>
 	<string name="jumio_loaders_success">Onnistui</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Tämä kestää hetken</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Valitse henkilöllisyystodistuksen tyyppi</string>
 	<string name="jumio_selfiedone_ID_Found">Henkilötodistus löytyi</string>
 	<string name="jumio_selfiedone_continue">Jatka</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Jos olet jo vahvistanut henkilöllisyytesi jollakin asiakkaistamme, voimme ehkä käyttää aiemmin toimittamaasi henkilöllisyystodistusta.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Jos olet jo vahvistanut henkilöllisyytesi Jumion avulla, voimme ehkä käyttää aiemmin toimittamaasi henkilöllisyystodistusta.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Valitse nopeampi vahvistus</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Ei, skannaa henkilöllisyystodistus manuaalisesti</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Skannaa henkilötodistus manuaalisesti</string>

@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">تحليل البيانات البيومترية</string>
 	<string name="jumio_brazil_cnh_subtitle">للمتابعة في التحميل، تأكد من تنزيل نسخة PDF من رخصة القيادة الرقمية من تطبيق الحكومة الرسمي [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">تحميل ملف CNH Digital بتنسيق PDF</string>
+	<string name="jumio_bsn_scan_capture_page">التقط صورة للصفحة التي تحتوي على رمز QR</string>
+	<string name="jumio_bsn_scan_turn_page">اقلب إلى الصفحة التي تحتوي على رمز QR</string>
 	<string name="jumio_button">زر</string>
+	<string name="jumio_button_allow">السماح</string>
 	<string name="jumio_button_cancel">إلغاء</string>
 	<string name="jumio_button_continue">متابعة</string>
+	<string name="jumio_button_not_now">ليس الآن</string>
+	<string name="jumio_button_open_settings">فتح الإعدادات</string>
 	<string name="jumio_button_retry">حاول مجددًا</string>
 	<string name="jumio_change_issuing_country">تغيير بلد الإصدار</string>
 	<string name="jumio_choose_file_location">اختر موقع الملف</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">الصورة بها انعكاسات</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">التقط صورة للجانب الخلفي من المستند</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">الجانب الخلفي من المستند مفقود</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">تأكد من أن الرمز الشريطي بالكامل مرئي وواضح وخالٍ من الوهج.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">التقط صورة للجانب الأمامي من المستند</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">الجانب الأمامي من المستند مفقود</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">لا تُظهر صورة مستندك التفاصيل المطلوبة للتحقق</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">مُضاءة للغاية</string>
 	<string name="jumio_face_reject_title_too_dark">مظلمة للغاية</string>
 	<string name="jumio_face_reject_title_too_much_movement">حركة كثيرة للغاية</string>
+	<string name="jumio_geolocation_determine_your_current_location">نحتاج إلى تحديد موقعك الحالي لأغراض التحقق.</string>
+	<string name="jumio_geolocation_disclosure_statement">تحتاج خدمة Jumio إلى تحديد موقعك الحالي لغرض التحقق من الهوية ومنع الاحتيال</string>
+	<string name="jumio_geolocation_error_header">السماح بالوصول إلى الموقع</string>
+	<string name="jumio_geolocation_settings">لمتابعة التحقق، افتح إعدادات التطبيق واسمح بالوصول إلى الموقع</string>
 	<string name="jumio_id_confirm_button_confirm">تأكيد</string>
 	<string name="jumio_id_confirm_button_retry">إعادة الالتقاط</string>
 	<string name="jumio_id_confirm_paragraph">تأكد من أن التفاصيل مرئية بوضوح ويمكن قراءتها</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">تم تحسين المسح الضوئي للحصول على أداء أفضل للجهاز</string>
 	<string name="jumio_id_scan_manual">التقط صورة لمستندك</string>
 	<string name="jumio_id_scan_manual_tips">تأكد من التقاط المستند بأكمله</string>
-	<string name="jumio_id_scan_prompt_analyzing">تحليل الصورة…</string>
 	<string name="jumio_id_scan_prompt_capture_success">حسنًا!</string>
 	<string name="jumio_id_scan_prompt_captured">تم التقاطه</string>
 	<string name="jumio_id_scan_prompt_center_id">اجعل المستند في الوسط</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">اقلبه إلى الجانب الخلفي</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">أبقِ الهوية موازية</string>
 	<string name="jumio_id_scan_prompt_hold_still">اثبت في مكانك…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">حافظ على استقامتك</string>
 	<string name="jumio_id_scan_prompt_move_closer">اقترب</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">حاول مجددًا</string>
 	<string name="jumio_id_scan_tips_focusing">تأكد من أن الصورة في بؤرة التركيز</string>
 	<string name="jumio_id_scan_tips_glare">تجنب الانعكاسات والوهج</string>
+	<string name="jumio_id_scan_tips_hold_parallel">اجعل هويتك موازية للكاميرا</string>
 	<string name="jumio_id_scan_tips_lighting">لا تلتقط الصورة في الظلام</string>
 	<string name="jumio_id_scan_tips_placing">ضع مستند هويتك على سطح مستوٍ</string>
 	<string name="jumio_id_scan_tips_title">نصائح</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">نحتاج إلى إجراء مسح لوجهك للتحقق من هويتك والتأكد من أنك شخص حقيقي.</string>
 	<string name="jumio_loaders_almost_there">شارفنا على الانتهاء…</string>
 	<string name="jumio_loaders_finishing_up">جارٍ الإنهاء…</string>
+	<string name="jumio_loaders_geolocation">نحتاج إلى تحديد موقعك الحالي لأغراض التحقق…</string>
 	<string name="jumio_loaders_starting_camera">جارٍ تشغيل الكاميرا…</string>
 	<string name="jumio_loaders_success">نجاح</string>
 	<string name="jumio_loaders_this_will_take_a_moment">سيستغرق هذا لحظة</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">حدد نوع الهوية</string>
 	<string name="jumio_selfiedone_ID_Found">تم العثور على بطاقة الهوية</string>
 	<string name="jumio_selfiedone_continue">متابعة</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">إذا كنت قد تحققت بالفعل من هويتك لدى أحد عملائنا، فقد نتمكن من استخدام مستند هوية قدمته مسبقًا.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">إذا كنت قد تحققت بالفعل من هويتك باستخدام Jumio، فقد نتمكن من استخدام مستند هويتك الذي قدمته مسبقًا.</string>
 	<string name="jumio_selfiedone_faster_verification_title">اختر التحقق الأسرع</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">لا، امسح بطاقة الهوية يدويًا</string>
 	<string name="jumio_selfiedone_scan_ID_manually">مسح بطاقة الهوية يدويًا</string>

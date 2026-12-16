@@ -41,6 +41,8 @@
 	<public name="retry" type="string"/>
 	<public name="credentials" type="string"/>
 	<public name="flip_document" type="string"/>
+	<public name="capture_additional_page" type="string"/>
+	<public name="capture_additional_page_number" type="string"/>
 	<public name="requirement" type="string"/>
 	<public name="select_file" type="string"/>
 	<public name="nfc_scan_finished" type="string"/>
@@ -69,6 +71,11 @@
 	<public name="custom_file" translatable="false" type="string"/>
 	<public name="custom_acquire_mode" translatable="false" type="string"/>
 	<public name="custom_consented" translatable="false" type="string"/>
+	<public name="custom_request_permission" translatable="false" type="string"/>
+	<public name="custom_start_locating" translatable="false" type="string"/>
+	<public name="custom_location_title" translatable="false" type="string"/>
+	<public name="custom_location_state" translatable="false" type="string"/>
+	<public name="custom_start_credential" translatable="false" type="string"/>
 	<public name="custom_addon_scan_part" translatable="false" type="string"/>
 	<public name="custom_addon_init" translatable="false" type="string"/>
 	<public name="custom_extraction" translatable="false" type="string"/>
@@ -96,6 +103,18 @@
 	<public name="jumio_nfc_description_extracting" type="string"/>
 	<public name="jumio_nfc_button_skip" type="string"/>
 	<public name="jumio_choose_faster_verification" type="string"/>
+	<public name="location_disclosure_title" type="string"/>
+	<public name="location_disclosure_message" type="string"/>
+	<public name="location_disclosure_accept" type="string"/>
+	<public name="location_disclosure_decline" type="string"/>
+	<public name="location_settings_title" type="string"/>
+	<public name="location_settings_message" type="string"/>
+	<public name="location_settings_open" type="string"/>
+	<public name="location_settings_cancel" type="string"/>
+	<public name="location_off_title" type="string"/>
+	<public name="location_off_message" type="string"/>
+	<public name="location_off_turn_on" type="string"/>
+	<public name="location_off_close" type="string"/>
 	<public name="colorPrimary" type="color"/>
 	<public name="colorPrimaryDark" type="color"/>
 	<public name="colorSecondary" type="color"/>

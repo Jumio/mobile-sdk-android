@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Analiza biometrijskih podataka</string>
 	<string name="jumio_brazil_cnh_subtitle">Da biste nastavili s prijenosom, provjerite jeste li preuzeli PDF digitalne vozačke dozvole iz službene državne aplikacije [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Prenesi CNH Digital PDF</string>
+	<string name="jumio_bsn_scan_capture_page">Snimite stranicu s QR kodom</string>
+	<string name="jumio_bsn_scan_turn_page">Okrenite na stranicu s QR kodom</string>
 	<string name="jumio_button">Gumb</string>
+	<string name="jumio_button_allow">Dopusti</string>
 	<string name="jumio_button_cancel">Otkaži</string>
 	<string name="jumio_button_continue">Nastavi</string>
+	<string name="jumio_button_not_now">Ne sada</string>
+	<string name="jumio_button_open_settings">Otvori postavke</string>
 	<string name="jumio_button_retry">Pokušajte ponovno</string>
 	<string name="jumio_change_issuing_country">Promijeni zemlju izdavanja</string>
 	<string name="jumio_choose_file_location">Odaberite lokaciju datoteke</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Slika ima odsjaj</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Snimite sliku poleđine dokumenta</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Nedostaje poleđina dokumenta</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Provjerite je li cijeli crtični kod vidljiv, jasan i bez odsjaja.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Snimite sliku prednje strane dokumenta</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Nedostaje prednja strana dokumenta</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Slika vašeg dokumenta ne prikazuje pojedinosti potrebne za provjeru</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Presvijetlo</string>
 	<string name="jumio_face_reject_title_too_dark">Pretamno</string>
 	<string name="jumio_face_reject_title_too_much_movement">Objekt nije statičan</string>
+	<string name="jumio_geolocation_determine_your_current_location">Moramo utvrditi vašu trenutačnu lokaciju u svrhu provjere.</string>
+	<string name="jumio_geolocation_disclosure_statement">Usluga Jumio mora utvrditi vašu trenutnu lokaciju u svrhu provjere identiteta i sprječavanja prijevara</string>
+	<string name="jumio_geolocation_error_header">Dopustite pristup lokaciji</string>
+	<string name="jumio_geolocation_settings">Da biste nastavili s provjerom, otvorite postavke aplikacije i dopustite pristup lokaciji</string>
 	<string name="jumio_id_confirm_button_confirm">Potvrdi</string>
 	<string name="jumio_id_confirm_button_retry">SNIMI PONOVNO</string>
 	<string name="jumio_id_confirm_paragraph">Pazite da su svi detalji vidljivi i čitljivi</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Skeniranje optimizirano za bolje performanse uređaja</string>
 	<string name="jumio_id_scan_manual">Fotografirajte dokument</string>
 	<string name="jumio_id_scan_manual_tips">Make sure to capture the whole document</string>
-	<string name="jumio_id_scan_prompt_analyzing">Analiziranje slike…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Razumijem!</string>
 	<string name="jumio_id_scan_prompt_captured">Zahvaćeno</string>
 	<string name="jumio_id_scan_prompt_center_id">Centrirajte dokument</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Okrenite na POLEĐINU</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Držite dokument paralelno</string>
 	<string name="jumio_id_scan_prompt_hold_still">Budite mirni…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Držite se uspravno</string>
 	<string name="jumio_id_scan_prompt_move_closer">Priđite bliže</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Pokušajte ponovno</string>
 	<string name="jumio_id_scan_tips_focusing">Provjerite je li fotografija u fokusu</string>
 	<string name="jumio_id_scan_tips_glare">Izbjegavajte refleksije i odsjaj</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Držite identifikacijski dokument paralelno s kamerom</string>
 	<string name="jumio_id_scan_tips_lighting">Ne slikajte se u mraku</string>
 	<string name="jumio_id_scan_tips_placing">Stavite identifikacijski dokument na ravnu površinu</string>
 	<string name="jumio_id_scan_tips_title">Savjeti</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Moramo skenirati vaše lice da bismo potvrdili vaš identitet i da ste stvarna osoba.</string>
 	<string name="jumio_loaders_almost_there">Skoro gotovo…</string>
 	<string name="jumio_loaders_finishing_up">Završava se…</string>
+	<string name="jumio_loaders_geolocation">Moramo utvrditi vašu trenutnu lokaciju u svrhu provjere…</string>
 	<string name="jumio_loaders_starting_camera">Pokretanje kamere…</string>
 	<string name="jumio_loaders_success">Uspjeh</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Ovo će potrajati trenutak</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Odaberite vrstu osobnog dokumenta</string>
 	<string name="jumio_selfiedone_ID_Found">Pronađen identifikacijski dokument</string>
 	<string name="jumio_selfiedone_continue">Nastavi</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Ako ste već potvrdili svoj identitet kod jednog od naših klijenata, možda ćemo moći upotrijebiti osobni dokument koji ste prethodno ustupili.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Ako ste već potvrdili svoj identitet pomoću Jumija, možda ćemo moći upotrijebiti osobni dokument koji ste prethodno ustupili.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Odaberite bržu provjeru</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Ne, skeniraj dokument ručno</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Ručno skeniraj osobni dokument</string>

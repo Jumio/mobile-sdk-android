@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Ihlaziya idatha ye-biometric</string>
 	<string name="jumio_brazil_cnh_subtitle">Ukuze uqhubeke nokulayisha, qinisekisa ukuthi udawunilode i-PDF yelayisensi yokushayela eyidijithali ku-aplikheshini esemthethweni kahulumeni [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Layisha i-PDF ye-CNH Eyidijithali</string>
+	<string name="jumio_bsn_scan_capture_page">Thatha isithombe sekhasi eline-QR khodi</string>
+	<string name="jumio_bsn_scan_turn_page">Vula ekhasini eline-QR code</string>
 	<string name="jumio_button">Inkinobho</string>
+	<string name="jumio_button_allow">Vumela</string>
 	<string name="jumio_button_cancel">Khansela</string>
 	<string name="jumio_button_continue">Qhubeka</string>
+	<string name="jumio_button_not_now">Hhayi manje</string>
+	<string name="jumio_button_open_settings">Vula amasethingi</string>
 	<string name="jumio_button_retry">Zama futhi</string>
 	<string name="jumio_change_issuing_country">Shintsha Izwe Elikhiphayo</string>
 	<string name="jumio_choose_file_location">Khetha indawo yefayela</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Kunezinto eziseceleni ezibonakala esithombeni</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Thwebula isithombe sohlangothi olungemuva lwedokhumenti yakho</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Uhlangothi olungemuva lwedokhumenti yakho alukho</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Qiniseka ukuthi ibhakhodi ephelele iyabonakala, icacile futhi ayinakho ukukhazimula.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Thwebula isithombe sohlangothi olungaphambili lwedokhumenti yakho</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Uhlangothi olungaphambili lwedokhumenti yakho alukho</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Isithombe sedokhumenti lakho asibonisi imininingwane edingekayo ukuze kuqinisekiswe</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Kukhanya kakhulu</string>
 	<string name="jumio_face_reject_title_too_dark">Kumnyama kakhulu</string>
 	<string name="jumio_face_reject_title_too_much_movement">Kunomnyakazo omningi</string>
+	<string name="jumio_geolocation_determine_your_current_location">Sidinga ukunquma indawo okuyo kamanje ngezinjongo zokuqinisekisa.</string>
+	<string name="jumio_geolocation_disclosure_statement">Isevisi ye-Jumio idinga ukunquma indawo okuyo njengamanje ngenjongo yokuqinisekisa ubunjalo nokuvikela ukukhwabanisa</string>
+	<string name="jumio_geolocation_error_header">Vumela ukufinyelela kwendawo</string>
+	<string name="jumio_geolocation_settings">Ukuze uqhubeke nokuqinisekisa, vula izilungiselelo zohlelo lwakho lokusebenza bese uvumela ukufinyelela indawo</string>
 	<string name="jumio_id_confirm_button_confirm">Qinisekisa</string>
 	<string name="jumio_id_confirm_button_retry">Thatha futhi</string>
 	<string name="jumio_id_confirm_paragraph">Qiniseka ukuthi imininingwane ibonakala ngokucacile futhi iyafundeka</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Ukuskena kuthuthukisiwe ukuze idivayisi isebenze kangcono</string>
 	<string name="jumio_id_scan_manual">Thatha isithombe sedokhumenti yakho</string>
 	<string name="jumio_id_scan_manual_tips">Qiniseka ukuthi uthwebula isithombe sayo yonke incwadi</string>
-	<string name="jumio_id_scan_prompt_analyzing">Ihlaziya isithombe…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Ngiyitholile!</string>
 	<string name="jumio_id_scan_prompt_captured">Kuthunjiwe</string>
 	<string name="jumio_id_scan_prompt_center_id">Beka idokhumenti phakathi nendawo</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Shintshela ohlangothini OLUNGEMUVA</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Gcina i-ID ihambisana</string>
 	<string name="jumio_id_scan_prompt_hold_still">Yibambe unganyakazi…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Yibambe iqonde</string>
 	<string name="jumio_id_scan_prompt_move_closer">Sondeza eduzane</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Zama futhi</string>
 	<string name="jumio_id_scan_tips_focusing">Qiniseka ukuthi isithombe sihlelwe ukuthi sigxile kokuthile</string>
 	<string name="jumio_id_scan_tips_glare">Gwema izithombe izibonisa okungemuva kanye nokukhanya okuxhophayo</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Gcina umazisi wakho uqondene ngqo nekhamera</string>
 	<string name="jumio_id_scan_tips_lighting">Ungasithwebuli isithombe ebumnyameni</string>
 	<string name="jumio_id_scan_tips_placing">Beka umazisi endaweni eqondile</string>
 	<string name="jumio_id_scan_tips_title">Amacebiso</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Sidinga ukuskena ubuso bakho ukuze siqinisekise ubuwena nokuthi ungumuntu wangempela.</string>
 	<string name="jumio_loaders_almost_there">Kucishe kwaphela…</string>
 	<string name="jumio_loaders_finishing_up">Iyaqedwa…</string>
+	<string name="jumio_loaders_geolocation">Kudingeka sithole indawo okuyo manje ukuze siqinisekise…</string>
 	<string name="jumio_loaders_starting_camera">Iqala ikhamera…</string>
 	<string name="jumio_loaders_success">Kuphumelele</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Lokhu kuzothatha isikhashana</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Khetha uhlobo lwe-ID</string>
 	<string name="jumio_selfiedone_ID_Found">I-ID itholakele</string>
 	<string name="jumio_selfiedone_continue">Qhubeka</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Uma ngabe usuyiqinisekisile kakade into ekuveza ukuthi ungubani kwenye yamakhasimende ethu, kungenzeka sikwazi ukusebenzisa idokhumenti ye-ID owake wayinikeza ngaphambilini.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Uma ngabe usuyiqinisekisile kakade into ekuveza ukuthi ungubani usebenzisa i-Jumio, kungenzeka sikwazi ukusebenzisa idokhumenti ye-ID owake wayinikeza ngaphambilini.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Khetha Ukuqinisekisa Okusheshayo</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Cha, Skena i-ID Ngenqubo Yezandla</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Skena i-ID mathupha</string>

@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Анализирање биометријских података</string>
 	<string name="jumio_brazil_cnh_subtitle">Да бисте наставили са отпремањем, уверите се да сте преузели дигиталну возачку дозволу у PDF-у са званичне владине апликације [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Отпремите CNH Digital PDF</string>
+	<string name="jumio_bsn_scan_capture_page">Снимите страницу са QR кодом</string>
+	<string name="jumio_bsn_scan_turn_page">Окрените на страницу са QR кодом</string>
 	<string name="jumio_button">Дугме</string>
+	<string name="jumio_button_allow">Дозволи</string>
 	<string name="jumio_button_cancel">Откажи</string>
 	<string name="jumio_button_continue">Настави</string>
+	<string name="jumio_button_not_now">Не сада</string>
+	<string name="jumio_button_open_settings">Отвори подешавања</string>
 	<string name="jumio_button_retry">Покушај поново</string>
 	<string name="jumio_change_issuing_country">Промени земљу издавања</string>
 	<string name="jumio_choose_file_location">Изаберите локацију датотеке</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Слика има рефлексије</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Снимите слику задње стране документа</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Недостаје задња страна документа</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Уверите се да је цео бар-код видљив, јасан и без одсјаја.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Снимите слику предње стране документа</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Недостаје предња страна документа</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Слика вашег документа не приказује детаље потребне за верификацију</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Превише светла</string>
 	<string name="jumio_face_reject_title_too_dark">Превише мрачно</string>
 	<string name="jumio_face_reject_title_too_much_movement">Превише покрета</string>
+	<string name="jumio_geolocation_determine_your_current_location">Морамо да утврдимо вашу тренутну локацију у сврху верификације.</string>
+	<string name="jumio_geolocation_disclosure_statement">Услуга Jumio мора да утврди вашу тренутну локацију у сврху верификације идентитета и спречавања превара</string>
+	<string name="jumio_geolocation_error_header">Дозволите приступ локацији</string>
+	<string name="jumio_geolocation_settings">Да бисте наставили са верификацијом, отворите подешавања апликације и дозволите приступ локацији</string>
 	<string name="jumio_id_confirm_button_confirm">Потврди</string>
 	<string name="jumio_id_confirm_button_retry">Понови</string>
 	<string name="jumio_id_confirm_paragraph">Побрините се да детаљи буду јасно видљиви и читљиви</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Скенирање је оптимизовано за боље перформансе уређаја</string>
 	<string name="jumio_id_scan_manual">Фотографишите документ</string>
 	<string name="jumio_id_scan_manual_tips">Обавезно снимите цео документ</string>
-	<string name="jumio_id_scan_prompt_analyzing">Анализирање слике…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Разумем!</string>
 	<string name="jumio_id_scan_prompt_captured">Снимљенo</string>
 	<string name="jumio_id_scan_prompt_center_id">Центрирајте документ</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Окрените ЗАДЊУ страну</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Држите документ паралелно</string>
 	<string name="jumio_id_scan_prompt_hold_still">Будите мирни…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Усправите се</string>
 	<string name="jumio_id_scan_prompt_move_closer">Приближите се</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Покушај поново</string>
 	<string name="jumio_id_scan_tips_focusing">Побрините се да фотографија буде у фокусу</string>
 	<string name="jumio_id_scan_tips_glare">Избегавајте рефлексије и одсјај</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Држите документ паралелно са камером</string>
 	<string name="jumio_id_scan_tips_lighting">Немојте да фотографишете у мраку</string>
 	<string name="jumio_id_scan_tips_placing">Поставите идентификациони документ на равну површину</string>
 	<string name="jumio_id_scan_tips_title">Савети</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Морамо да вам скенирамо лице да бисмо проверили ваш идентитет и потврдили да сте стварна особа.</string>
 	<string name="jumio_loaders_almost_there">Скоро готово…</string>
 	<string name="jumio_loaders_finishing_up">Завршавање…</string>
+	<string name="jumio_loaders_geolocation">Морамо да утврдимо вашу тренутну локацију у сврху верификације…</string>
 	<string name="jumio_loaders_starting_camera">Покретање камере…</string>
 	<string name="jumio_loaders_success">Успех</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Ово ће потрајати тренутак</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Изаберите врсту личног документа</string>
 	<string name="jumio_selfiedone_ID_Found">Пронађен је идентификациони документ</string>
 	<string name="jumio_selfiedone_continue">Настави</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Ако сте већ потврдили свој идентитет код једног од наших клијената, можда ћемо моћи да употребимо лични документ који сте претходно доставили.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Ако сте већ потврдили свој идентитет помоћу решења Jumio, можда ћемо моћи да употребимо лични документ који сте претходно доставили.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Изаберите бржу верификацију</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Не, скенирај документ ручно</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Ручно скенирај лични документ</string>

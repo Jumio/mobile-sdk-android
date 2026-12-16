@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">正在分析生物计量数据</string>
 	<string name="jumio_brazil_cnh_subtitle">要继续上传，请确保您已从政府官方应用程序下载数字驾照 PDF [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">上传 CNH Digital PDF</string>
+	<string name="jumio_bsn_scan_capture_page">拍摄带有二维码的页面</string>
+	<string name="jumio_bsn_scan_turn_page">翻到带有二维码的页面</string>
 	<string name="jumio_button">按钮</string>
+	<string name="jumio_button_allow">允许</string>
 	<string name="jumio_button_cancel">取消</string>
 	<string name="jumio_button_continue">继续</string>
+	<string name="jumio_button_not_now">暂不</string>
+	<string name="jumio_button_open_settings">打开设置</string>
 	<string name="jumio_button_retry">重试</string>
 	<string name="jumio_change_issuing_country">更改签发国家/地区</string>
 	<string name="jumio_choose_file_location">选择文件位置</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">图像有反光</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">拍摄证件的背面图像</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">缺少证件背面</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">确保整个条形码清晰可见，并且没有反光。</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">拍摄证件的正面图像</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">缺少证件正面</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">您的证件照片中没有验证所需的详细信息</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">光线过亮</string>
 	<string name="jumio_face_reject_title_too_dark">太暗</string>
 	<string name="jumio_face_reject_title_too_much_movement">动作太多</string>
+	<string name="jumio_geolocation_determine_your_current_location">我们需要确定您当前的位置以进行验证。</string>
+	<string name="jumio_geolocation_disclosure_statement">Jumio 服务需要确定您当前的位置，以便进行身份验证和防止欺诈</string>
+	<string name="jumio_geolocation_error_header">允许访问位置信息</string>
+	<string name="jumio_geolocation_settings">如需继续验证，请打开您的应用设置并允许访问位置信息</string>
 	<string name="jumio_id_confirm_button_confirm">确认</string>
 	<string name="jumio_id_confirm_button_retry">重拍</string>
 	<string name="jumio_id_confirm_paragraph">请确保所有细节均清晰可见且可读</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">扫描已优化，可提高设备性能</string>
 	<string name="jumio_id_scan_manual">拍摄您的证件照片</string>
 	<string name="jumio_id_scan_manual_tips">请确保已拍下完整的文件</string>
-	<string name="jumio_id_scan_prompt_analyzing">分析图像…</string>
 	<string name="jumio_id_scan_prompt_capture_success">成功了！</string>
 	<string name="jumio_id_scan_prompt_captured">被捕获</string>
 	<string name="jumio_id_scan_prompt_center_id">将您的证件居中</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">翻到背面</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">保持证件平行</string>
 	<string name="jumio_id_scan_prompt_hold_still">保持不动…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">保持笔直</string>
 	<string name="jumio_id_scan_prompt_move_closer">靠近一点</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">重试</string>
 	<string name="jumio_id_scan_tips_focusing">请确保照片对焦正确</string>
 	<string name="jumio_id_scan_tips_glare">避免反射和眩光</string>
+	<string name="jumio_id_scan_tips_hold_parallel">将证件与相机保持平行</string>
 	<string name="jumio_id_scan_tips_lighting">不要在黑暗中拍照</string>
 	<string name="jumio_id_scan_tips_placing">将身份证放置在平坦的表面</string>
 	<string name="jumio_id_scan_tips_title">提示</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">我们需要扫描您的面部，以验证您的身份并确认您是真人。</string>
 	<string name="jumio_loaders_almost_there">即将完成…</string>
 	<string name="jumio_loaders_finishing_up">正在完成…</string>
+	<string name="jumio_loaders_geolocation">出于验证目的，我们需要确定您当前的位置…</string>
 	<string name="jumio_loaders_starting_camera">正在启动摄像头…</string>
 	<string name="jumio_loaders_success">成功</string>
 	<string name="jumio_loaders_this_will_take_a_moment">请稍候</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">选择证件类型</string>
 	<string name="jumio_selfiedone_ID_Found">已找到身份证件</string>
 	<string name="jumio_selfiedone_continue">继续</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">如果您已经通过我们的任一客户验证了身份，我们也许能够使用您之前提供的身份证件。</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">如果您已经使用 Jumio 验证了身份，我们也许能够使用您之前提供的身份证件。</string>
 	<string name="jumio_selfiedone_faster_verification_title">选择更快速的验证</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">不，手动扫描身份证件</string>
 	<string name="jumio_selfiedone_scan_ID_manually">手动扫描身份证件</string>

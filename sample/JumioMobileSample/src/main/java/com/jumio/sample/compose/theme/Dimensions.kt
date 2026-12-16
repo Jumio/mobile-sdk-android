@@ -16,6 +16,8 @@ data class Dimensions(
 	val minButtonHeight: Dp = Dp.Unspecified,
 	val selfieDoneIdRadius: Dp = Dp.Unspecified,
 	val selfieDoneIdHeight: Dp = Dp.Unspecified,
+	val locationButtonCornerRadius: Dp = Dp.Unspecified,
+	val locationButtonStrokeWidth: Dp = Dp.Unspecified,
 )
 
 val customDimensions = Dimensions(
@@ -23,7 +25,9 @@ val customDimensions = Dimensions(
 	animationViewSize = 340.dp,
 	minButtonHeight = 48.dp,
 	selfieDoneIdRadius = 20.dp,
-	selfieDoneIdHeight = 200.dp
+	selfieDoneIdHeight = 200.dp,
+	locationButtonCornerRadius = 28.dp,
+	locationButtonStrokeWidth = 0.dp
 )
 
 val LocalDimensions = compositionLocalOf { Dimensions() }

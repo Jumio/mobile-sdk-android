@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Besig om biometriese data te ontleed</string>
 	<string name="jumio_brazil_cnh_subtitle">Om met die oplaai voort te gaan, maak seker dat jy ’n digitale bestuurslisensie-PDF van die amptelike regeringstoepassing afgelaai het [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Laai ’n CNH Digital PDF op</string>
+	<string name="jumio_bsn_scan_capture_page">Neem \'n foto van die bladsy met die QR-kode</string>
+	<string name="jumio_bsn_scan_turn_page">Blaai na die bladsy met die QR-kode</string>
 	<string name="jumio_button">Knoppie</string>
+	<string name="jumio_button_allow">Laat toe</string>
 	<string name="jumio_button_cancel">Kanselleer</string>
 	<string name="jumio_button_continue">Gaan voort</string>
+	<string name="jumio_button_not_now">Nie nou nie</string>
+	<string name="jumio_button_open_settings">Maak instellings oop</string>
 	<string name="jumio_button_retry">Probeer weer</string>
 	<string name="jumio_change_issuing_country">Verander Uitreikingsland</string>
 	<string name="jumio_choose_file_location">Kies lêerligging</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Die beeld het weerkaatsings</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Lê ’n beeld van die agterkant van u dokument vas</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Die agterkant van u dokument ontbreek</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Maak seker die volle strepieskode is sigbaar, duidelik en sonder enige skynsel.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Lê ’n beeld van die voorkant van u dokument vas</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Die voorkant van u dokument ontbreek</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Die beeld van u dokument wys nie die besonderhede wat vir verifiëring nodig is nie</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Te veel lig</string>
 	<string name="jumio_face_reject_title_too_dark">Te donker</string>
 	<string name="jumio_face_reject_title_too_much_movement">Te veel beweging</string>
+	<string name="jumio_geolocation_determine_your_current_location">Ons moet jou huidige ligging vir verifikasiedoeleindes bepaal.</string>
+	<string name="jumio_geolocation_disclosure_statement">Die Jumio-diens moet jou huidige ligging bepaal vir die doel van identiteitsverifikasie en bedrogvoorkoming</string>
+	<string name="jumio_geolocation_error_header">Laat liggingtoegang toe</string>
+	<string name="jumio_geolocation_settings">Om met die verifikasie voort te gaan, maak u app-instellings oop en laat liggingtoegang toe</string>
 	<string name="jumio_id_confirm_button_confirm">Bevestig</string>
 	<string name="jumio_id_confirm_button_retry">Neem weer af</string>
 	<string name="jumio_id_confirm_paragraph">Maak seker die besonderhede is duidelik sigbaar en leesbaar</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Skandering geoptimaliseer vir beter prestasie van toestel</string>
 	<string name="jumio_id_scan_manual">Neem ’n foto van u dokument</string>
 	<string name="jumio_id_scan_manual_tips">Sorg dat die hele dokument vasgelê word</string>
-	<string name="jumio_id_scan_prompt_analyzing">Analiseer die beeld…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Het dit!</string>
 	<string name="jumio_id_scan_prompt_captured">Gevang</string>
 	<string name="jumio_id_scan_prompt_center_id">Sit u dokument in die middel</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Draai om na die AGTERKANT</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Hou ID parallel</string>
 	<string name="jumio_id_scan_prompt_hold_still">Hou u stil…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Hou u reguit</string>
 	<string name="jumio_id_scan_prompt_move_closer">Kom nader</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Probeer weer</string>
 	<string name="jumio_id_scan_tips_focusing">Maak seker foto is in fokus</string>
 	<string name="jumio_id_scan_tips_glare">Vermy weerkaatsings en skynsels</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Hou jou ID parallel met die kamera</string>
 	<string name="jumio_id_scan_tips_lighting">Moenie foto in die donker neem nie</string>
 	<string name="jumio_id_scan_tips_placing">Plaas ID op ’n plat oppervlak</string>
 	<string name="jumio_id_scan_tips_title">Wenke</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Ons moet jou gesig skandeer om jou identiteit te verifieer en te bevestig dat jy ’n regte persoon is.</string>
 	<string name="jumio_loaders_almost_there">Amper daar…</string>
 	<string name="jumio_loaders_finishing_up">Besig om af te handel…</string>
+	<string name="jumio_loaders_geolocation">Ons moet u huidige ligging vir verifikasiedoeleindes bepaal…</string>
 	<string name="jumio_loaders_starting_camera">Kamera word gestart…</string>
 	<string name="jumio_loaders_success">Sukses</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Dit sal \'n oomblik neem</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Kies ID-tipe</string>
 	<string name="jumio_selfiedone_ID_Found">ID gevind</string>
 	<string name="jumio_selfiedone_continue">Gaan voort</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">As u reeds u identiteit by een van ons kliënte geverifieer het, kan ons moontlik \'n identiteitsdokument wat u voorheen verskaf het, gebruik.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">As u reeds u identiteit deur Jumio geverifieer het, kan ons moontlik \'n identiteitsdokument wat u voorheen verskaf het, gebruik.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Kies vinniger verifikasie</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Nee, skandeer ID handmatig</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Skandeer ID handmatig</string>

@@ -8,6 +8,94 @@ This section covers all technical changes that should be considered when updatin
 - When updating your SDK version, **all** changes/updates made in in the meantime have to be taken into account and applied if necessary.
 - **Example:** If you're updating from SDK version **3.7.2** to **3.9.2**, the changes outlined in **3.8.0, 3.9.0** and **3.9.1** are **still relevant**.
 
+## 4.20.0
+
+⚠️&nbsp;__Breaking change for the Default UI module:__ SDK 4.20.0 raises the build requirements of applications that use the Default UI module (`jumio-defaultui`) to **Android Gradle plugin 9.1.0**, **Gradle 9.3.1** and **compile SDK 37** or higher. Without them, your application does not build. Please read [Build Requirements](#build-requirements) before you update.
+
+#### Public API Changes
+
+- [`JumioController.isLocationRequired`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.controller/-jumio-controller/is-location-required.html) has been added. It is `true` if the **Geo Location Collection Policy** merchant setting is Soft or Strict.
+- [`JumioController.startLocating(prominentDisclosureConsented: Boolean, locationInterface: JumioLocationInterface)`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.controller/-jumio-controller/start-locating.html) has been added to collect the approximate location of the device. Please see [Location Collection](integration_guide.md#location-collection) for the steps your app has to do before calling it.
+- [`JumioLocationInterface`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.interfaces/-jumio-location-interface/index.html) and [`JumioLocationState`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-location-state/index.html) (`LOCATING`, `FINISHED`, `ERROR`) have been added. With `ERROR`, [`JumioLocationError`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-location-error/index.html) names the reason.
+- `JumioFeaturePermissions` has been added. It lists the permissions of features that are only used if required, and `JumioSDK.hasPermissionsFor(context, feature)` checks them (`JumioFeaturePermissions.requiresAllPermissions` is `false` for `LOCATION`, one of its two permissions is enough). `JumioSDK.isDeviceLocationEnabled(context)` checks the location setting of the device. The location permission is deliberately not part of `JumioSDK.requiredPermissions`, `hasAllRequiredPermissions` and `getMissingPermissions`, because it is only needed if `isLocationRequired` is `true`.
+- With the Strict policy, [`JumioController.start(credentialInfo)`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.controller/-jumio-controller/start.html) throws an `IllegalArgumentException` ("Geo Location Required") until `startLocating` has finished with `JumioLocationState.FINISHED`.
+- [`JumioCredentialPart.ADDITIONAL_PART`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-credential-part/-a-d-d-i-t-i-o-n-a-l_-p-a-r-t/index.html) has been added.
+- [`JumioScanPart.additionalPart`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.scanpart/-jumio-scan-part/additional-part.html) has been added. It is a [`JumioAdditionalPart`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.scanpart/-jumio-additional-part/index.html) with the `pageNumber` of the document which has to be captured if the current part is `ADDITIONAL_PART`, and `null` for all other parts. The `pageNumber` is `null` if it is not known.
+- Some documents require additional pages after the mandatory parts have been captured, e.g. a page of a passport. In this case [`JumioScanStep.NEXT_PART`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-step/-n-e-x-t_-p-a-r-t/index.html) is sent with `ADDITIONAL_PART` after the last mandatory part. Each additional page is captured manually (`JumioScanMode.MANUAL`), [`JumioScanStep.IMAGE_TAKEN`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-step/-i-m-a-g-e_-t-a-k-e-n/index.html) reports `ADDITIONAL_PART` as `scanPart`, and [`JumioScanStep.CAN_FINISH`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-step/-c-a-n_-f-i-n-i-s-h/index.html) is only sent after all of them are captured. `ADDITIONAL_PART` is not part of `JumioCredential.credentialParts`. Make sure your custom UI guides the user to capture the page when `NEXT_PART` is received.
+- [`JumioRejectReason.MISSING_BARCODE`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.reject/-jumio-reject-reason/index.html) (`218`) has been added. The server rejects a part of an ID with it if the document has a barcode, but it could not be read from the captured image. Please see [Instant Feedback](integration_guide.md#instant-feedback) for the way the SDK retries such a part.
+- If the **Automatic Barcode Extraction** merchant setting is enabled, the barcode is now also read from images that are captured manually (`JumioScanMode.MANUAL`), not only with DocFinder, if `com.jumio.android:barcode-mlkit` is linked.
+
+#### Manifest Changes
+
+- Add the `android.permission.ACCESS_FINE_LOCATION` and `android.permission.ACCESS_COARSE_LOCATION` permissions to your `AndroidManifest.xml` if you use the location collection. They are runtime permissions, your app has to request both together from the user, who may then grant only the approximate one.
+- Add the `android.permission.USE_LOCATION_BUTTON` permission to your `AndroidManifest.xml` if you use the Default UI or the Android location button in your own UI. It is not declared by the SDK. Without it, the button might not work on Android 17 and later. See [Android Location Button](integration_guide.md#location-collection).
+
+#### Build Requirements
+
+⚠️&nbsp;__This is a breaking change for applications that use the Default UI module.__
+
+The Default UI module now depends on [`androidx.core.locationbutton:locationbutton`](https://developer.android.com/jetpack/androidx/releases/core-locationbutton) (`1.0.0-alpha01`, experimental) to show the Android location button on Android 17 and later. This library requires a newer toolchain than the previous SDK versions, so the requirements of your application change:
+
+| Build requirement     | Up to 4.19.x     | 4.20.0 with Default UI                                      | 4.20.0 without Default UI (Custom UI) |
+|-----------------------|------------------|-------------------------------------------------------------|---------------------------------------|
+| Android Gradle plugin | 8.10.1 or higher | **9.1.0 or higher**                                         | 8.10.1 or higher                      |
+| Gradle                | 8.11.1 or higher | **9.3.1 or higher** (required by the Android Gradle plugin) | 8.11.1 or higher                      |
+| Compile SDK           | 36 or higher     | **37 or higher**                                            | 36 or higher                          |
+
+- If your application does not meet them, the build fails when it resolves the dependencies of the Default UI module, so update the toolchain before you update the SDK version.
+- The update to the Android Gradle plugin 9 can require further changes in your project, for example to your Gradle scripts and your Kotlin version. Please follow the [Android Gradle plugin 9.1.0 release notes](https://developer.android.com/build/releases/gradle-plugin) when you migrate.
+- If you can not update the toolchain yet, you can stay on SDK 4.19.x or use the Custom UI approach without the Default UI module, which keeps the previous requirements.
+
+#### Customization Changes
+
+- The animation which asks the user to turn to an additional page of a passport (Default UI) uses the existing NFC passport attributes `jumio_nfc_passport_cover`, `jumio_nfc_passport_page_dark`, `jumio_nfc_passport_page_light` and `jumio_nfc_passport_foreground` of the `Jumio.Nfc.Customization` style. No new attributes have been added.
+- The Default UI is now displayed edge to edge, the screens draw behind the status bar and the navigation bar, and only their content is moved out of the bars.
+  - The system bars are always transparent. `android:statusBarColor` and `android:navigationBarColor` of your theme are ignored. The bars show the background of the current screen, so use `jumio_background` to change how they look, and set `use_light_system_bars` to match it (`true` for dark icons on a light background).
+  - The `status_bar_scrim`, `nav_bar_scrim`, `system_ui_scrim_light` and `system_ui_scrim_dark` colors have been removed.
+
+#### Localization Keys
+
+The following keys have been added
+- `jumio_bsn_scan_capture_page`
+- `jumio_bsn_scan_turn_page`
+- `jumio_button_allow`
+- `jumio_button_not_now`
+- `jumio_button_open_settings`
+- `jumio_error_instant_feedback_missing_barcode_title`
+- `jumio_geolocation_determine_your_current_location`
+- `jumio_geolocation_disclosure_statement`
+- `jumio_geolocation_error_header`
+- `jumio_geolocation_settings`
+- `jumio_id_scan_prompt_hold_parallel`
+- `jumio_id_scan_tips_hold_parallel`
+- `jumio_loaders_geolocation`
+
+The following keys have been removed:
+- `jumio_id_scan_prompt_analyzing`
+
+#### Dependency Updates
+
+| Name              | Jumio Module    | Dependency                                       | old version | new version   |
+|-------------------|-----------------|--------------------------------------------------|-------------|---------------|
+| LibYUV            | core            | `"io.github.crow-misia.libyuv:libyuv-android"`   | 0.43.2      | 0.44.0        |
+| Constraint Layout | core, defaultui | `"androidx.constraintlayout:constraintlayout"`   | 2.2.0       | 2.2.1         |
+| Tracing           | camerax         | `"androidx.tracing:tracing-ktx"`                 | 1.3.0       | 2.0.2         |
+| JMRTD             | nfc             | `"org.jmrtd:jmrtd"`                              | 0.8.6       | 0.8.8         |
+| BouncyCastle      | nfc             | `"org.bouncycastle:bcprov-jdk18on"`              | 1.85        | 1.86          |
+| Scuba             | nfc             | `"net.sf.scuba:scuba-sc-android"`                | 0.0.26      | 0.0.27        |
+| Location Button   | defaultui       | `"androidx.core.locationbutton:locationbutton"`  | ADDED       | 1.0.0-alpha01 |
+| CameraX Core      | camerax         | `"androidx.camera:camera-core"`                  | 1.6.2       | 1.5.3         |
+| CameraX Lifecycle | camerax         | `"androidx.camera:camera-lifecycle"`             | 1.6.2       | 1.5.3         |
+| CameraX View      | camerax         | `"androidx.camera:camera-view"`                  | 1.6.2       | 1.5.3         |
+| Tracing           | camerax         | `"androidx.tracing:tracing-ktx"`                 | ADDED       | 1.3.0         |
+
+Added support for **deprecated** CameraX dependencies 1.5.3.
+⚠️&nbsp;&nbsp;Please note that this support will be available only on SDK 4.20.0. Next SDK version 4.21.0 will no longer support CameraX 1.5.3.
+
+#### Proguard Changes
+
+Proguard consumer rules have been reworked and too broad keep rules have been broken down. No additional rules need to be specified anymore. 
+
 ## 4.19.1
 
 #### Proguard Changes
@@ -18,7 +106,7 @@ Old versions of the SDK kept all classes with Companion objects - the consumer p
 
 #### Public API Changes
 
-- [`JumioScanStep.PROCESSING](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-step/-p-r-o-c-e-s-s-i-n-g/index.html) might be triggered before [`JumioScanStep.NEXT_PART](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-step/-n-e-x-t_-p-a-r-t/index.html). Make sure to restore the scan layout when `JumioScanStep.NEXT_PART` is received in case you show a loading indicator or hide the scan view when `JumioScanStep.PROCESSING` is triggered. 
+- [`JumioScanStep.PROCESSING`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-step/-p-r-o-c-e-s-s-i-n-g/index.html) might be triggered before [`JumioScanStep.NEXT_PART`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-step/-n-e-x-t_-p-a-r-t/index.html). Make sure to restore the scan layout when `JumioScanStep.NEXT_PART` is received in case you show a loading indicator or hide the scan view when `JumioScanStep.PROCESSING` is triggered. 
 - [`JumioScanUpdate.NFC_EXTRACTION_PROGRESS`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-update/-n-f-c_-e-x-t-r-a-c-t-i-o-n_-p-r-o-g-r-e-s-s/index.html) is now deprecated and no longer emitted. Use [`NFC_EXTRACTION_STARTED`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-update/-n-f-c_-e-x-t-r-a-c-t-i-o-n_-s-t-a-r-t-e-d/index.html) and [`NFC_EXTRACTION_FINISHED`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.enums/-jumio-scan-update/-n-f-c_-e-x-t-r-a-c-t-i-o-n_-f-i-n-i-s-h-e-d/index.html) to show and hide an indeterminate progress indicator instead.
 - [`JumioLegalStatement`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.consent/-jumio-legal-statement/index.html) has moved from the nested class ~~`JumioLookupResult.JumioLegalStatement`~~ to a standalone class in the new `com.jumio.sdk.consent` package, shared by both [`JumioLookupResult`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.document/-jumio-lookup-result/index.html) and the newly added [`JumioFasterVerification`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.consent/-jumio-faster-verification/index.html).
 - [`JumioLookupResult`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.document/-jumio-lookup-result/index.html) has a new `country` property, and its `legalStatement` property is now of type [`JumioLegalStatement`](https://jumio.github.io/mobile-sdk-android/jumio-core/com.jumio.sdk.consent/-jumio-legal-statement/index.html) instead of ~~`JumioLookupResult.JumioLegalStatement`~~.
@@ -53,6 +141,25 @@ The following keys have been added
 - `jumio_selfiedone_yes_continue_button`
 - `jumio_selfiedone_submit_button`
 - `jumio_selfiedone_start_verification_subtitle`
+
+#### Dependency Updates
+
+| Name                | Jumio Module     | Dependency                                           | old version | new version |
+|---------------------|------------------|------------------------------------------------------|-------------|-------------|
+| Annotation          | core             | `"androidx.annotation:annotation-jvm"`               | 1.9.1       | 1.10.0      |
+| Coroutines          | core             | `"org.jetbrains.kotlinx:kotlinx-coroutines-android"` | 1.10.2      | 1.11.0      |
+| LibYUV              | core             | `"io.github.crow-misia.libyuv:libyuv-android"`       | 0.43.2      | 0.44.0      |
+| Constraint Layout   | core, defaultui  | `"androidx.constraintlayout:constraintlayout"`       | 2.2.0       | 2.2.1       |
+| Navigation UI       | defaultui        | `"androidx.navigation:navigation-ui-ktx"`            | 2.9.7       | 2.9.8       |
+| Navigation Fragment | defaultui        | `"androidx.navigation:navigation-fragment-ktx"`      | 2.9.7       | 2.9.8       |
+| CameraX Core        | camerax          | `"androidx.camera:camera-core"`                      | 1.5.3       | 1.6.2       |
+| CameraX Lifecycle   | camerax          | `"androidx.camera:camera-lifecycle"`                 | 1.5.3       | 1.6.2       |
+| CameraX View        | camerax          | `"androidx.camera:camera-view"`                      | 1.5.3       | 1.6.2       |
+| Tracing             | camerax          | `"androidx.tracing:tracing-ktx"`                     | ADDED       | 1.3.0       |
+| JMRTD               | nfc              | `"org.jmrtd:jmrtd"`                                  | 0.8.5       | 0.8.6       |
+| BouncyCastle        | nfc              | `"org.bouncycastle:bcprov-jdk18on"`                  | 1.83        | 1.85        |
+| Browser             | digital-identity | `"androidx.browser:browser"`                         | 1.9.0       | 1.10.0      |
+| Trinsic             | digital-identity | `"id.trinsic:sdk-android-ui"`                        | 2.1.0       | 2.2.0       |
 
 ## 4.18.0
 
@@ -115,6 +222,7 @@ The following keys have been removed:
 | LiteRT Metadata           | docfinder           | `"com.google.ai.edge.litert:litert-metadata"`         | 1.0.1       | 1.4.2       |
 | JMRTD                     | nfc                 | `"org.jmrtd:jmrtd"`                                   | 0.8.2       | 0.8.5       |
 | BouncyCastle              | nfc                 | `"org.bouncycastle:bcprov-jdk18on"`                   | 1.81        | 1.83        |
+| Trinsic                   | digital-identity    | `"id.trinsic:sdk-android-ui"`                         | ADDED       | 2.1.0       |
 
 #### Jetifier and BouncyCastle 1.83 (NFC module)
 

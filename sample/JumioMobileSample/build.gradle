@@ -42,7 +42,11 @@ dependencies {
 	implementation libs.kotlin
 	// only for the sample code
 	implementation libs.activity.ktx
-	implementation libs.multidex
+	// only for the location settings dialog in the custom UI sample
+	implementation libs.play.services.location
+	// only for the location button in the custom UI sample
+	implementation libs.androidx.locationbutton
+	implementation libs.androidx.locationbutton.compose
 	implementation platform(libs.androidx.compose.bom)
 	implementation libs.androidx.compose.material3
 	implementation libs.androidx.compose.ui
@@ -68,7 +72,7 @@ dependencies {
 }
 
 android {
-	compileSdkVersion 36
+	compileSdkVersion 37
 	buildToolsVersion "36.0.0"
 	namespace "com.jumio.sample"
 
@@ -76,7 +80,7 @@ android {
 		versionCode 1
 		versionName "Jumio Sample"
 		minSdkVersion 24
-		targetSdkVersion 36
+		targetSdkVersion 37
 		multiDexEnabled true
 		vectorDrawables.useSupportLibrary true
 	}

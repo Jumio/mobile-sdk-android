@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Biyometrik veriler inceleniyor</string>
 	<string name="jumio_brazil_cnh_subtitle">Yükleme işlemine devam etmek için resmi devlet uygulaması üzerinden dijital ehliyet PDF\'sini [({Carteira Digital de Trânsito})] indirmiş olmanız gerekmektedir</string>
 	<string name="jumio_brazil_cnh_upload_button">CNH Digital PDF\'sini yükleyin</string>
+	<string name="jumio_bsn_scan_capture_page">QR kodlu sayfanın fotoğrafını çekin</string>
+	<string name="jumio_bsn_scan_turn_page">QR kodu olan sayfayı açın</string>
 	<string name="jumio_button">Düğme</string>
+	<string name="jumio_button_allow">İzin ver</string>
 	<string name="jumio_button_cancel">İptal</string>
 	<string name="jumio_button_continue">Devam et</string>
+	<string name="jumio_button_not_now">Şimdi değil</string>
+	<string name="jumio_button_open_settings">Ayarları aç</string>
 	<string name="jumio_button_retry">Tekrar deneyin</string>
 	<string name="jumio_change_issuing_country">Düzenleyen Ülkeyi Değiştir</string>
 	<string name="jumio_choose_file_location">Dosya konumunu seçin</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Bu görüntüde yansımalar var</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Belgenizin arka tarafının görüntüsünü çekin</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Belgenizin arka tarafı eksik</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Barkodun tamamının görünür, net ve parlamasız olduğundan emin olun.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Belgenizin ön tarafının görüntüsünü çekin</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Belgenizin ön tarafı eksik</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Belgenizin görüntüsünde, doğrulama için gerekli ayrıntılar görünmüyor</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Çok fazla ışık var</string>
 	<string name="jumio_face_reject_title_too_dark">Çok karanlık</string>
 	<string name="jumio_face_reject_title_too_much_movement">Çok fazla hareket var</string>
+	<string name="jumio_geolocation_determine_your_current_location">Doğrulama amacıyla mevcut konumunuzu belirlememiz gerekiyor.</string>
+	<string name="jumio_geolocation_disclosure_statement">Jumio hizmetinin, kimlik doğrulama ve dolandırıcılığı önleme amacıyla mevcut konumunuzu belirlemesi gerekiyor</string>
+	<string name="jumio_geolocation_error_header">Konum erişimine izin ver</string>
+	<string name="jumio_geolocation_settings">Doğrulamaya devam etmek için uygulama ayarlarınızı açın ve konum erişimine izin verin</string>
 	<string name="jumio_id_confirm_button_confirm">Onayla</string>
 	<string name="jumio_id_confirm_button_retry">Yeniden Çek</string>
 	<string name="jumio_id_confirm_paragraph">Ayrıntıların açıkça görünür ve okunabilir olduğundan emin olun</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Daha iyi cihaz performansı elde etmek için optimize edilmiş tarama</string>
 	<string name="jumio_id_scan_manual">Belgenizin fotoğrafını çekin</string>
 	<string name="jumio_id_scan_manual_tips">Belgenin tamamını çektiğinizden emin olun</string>
-	<string name="jumio_id_scan_prompt_analyzing">Görüntü analiz ediliyor…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Tamamdır!</string>
 	<string name="jumio_id_scan_prompt_captured">Yakalandı</string>
 	<string name="jumio_id_scan_prompt_center_id">Belgenizi ortalayın</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">ARKA tarafa çevirin</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Kimliği paralel tutun</string>
 	<string name="jumio_id_scan_prompt_hold_still">Sabit durun…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Dik durun</string>
 	<string name="jumio_id_scan_prompt_move_closer">Yaklaşın</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Tekrar deneyin</string>
 	<string name="jumio_id_scan_tips_focusing">Fotoğrafınızın netlenmiş olduğundan emin olun</string>
 	<string name="jumio_id_scan_tips_glare">Yansımaları ve parlamayı önleyin</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Kimliğinizi kameraya paralel tutun</string>
 	<string name="jumio_id_scan_tips_lighting">Karanlıkta fotoğraf çekmeyin</string>
 	<string name="jumio_id_scan_tips_placing">Kimliği düz bir yüzeye yerleştirin</string>
 	<string name="jumio_id_scan_tips_title">İpuçları</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Kimliğinizi doğrulamak ve gerçek bir insan olduğunuzdan emin olmak için yüzünüzü taramamız gerekiyor.</string>
 	<string name="jumio_loaders_almost_there">Neredeyse tamamlandı…</string>
 	<string name="jumio_loaders_finishing_up">Bitiriliyor…</string>
+	<string name="jumio_loaders_geolocation">Doğrulama amacıyla mevcut konumunuzu belirlememiz gerekiyor…</string>
 	<string name="jumio_loaders_starting_camera">Kamera başlatılıyor…</string>
 	<string name="jumio_loaders_success">Başarılı</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Bu işlem biraz zaman alacak</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Kimlik türünü seçin</string>
 	<string name="jumio_selfiedone_ID_Found">Kimlik Bulundu</string>
 	<string name="jumio_selfiedone_continue">Devam Et</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Kimliğinizi müşterilerimizden biri aracılığıyla zaten doğruladıysanız, daha önce sağlamış olduğunuz bir kimlik belgesini kullanmamız mümkün olabilir.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Kimliğinizi Jumio aracılığıyla zaten doğruladıysanız, daha önce sağlamış olduğunuz bir kimlik belgesini kullanmamız mümkün olabilir.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Daha Hızlı Doğrulamayı Seçin</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Hayır, Kimliği Manuel Olarak Tara</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Kimliği Manuel Olarak Tara</string>

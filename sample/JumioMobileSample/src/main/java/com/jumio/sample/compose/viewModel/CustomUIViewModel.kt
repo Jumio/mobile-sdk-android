@@ -24,6 +24,8 @@ import com.jumio.sdk.document.JumioDocumentInfo
 import com.jumio.sdk.enums.JumioConsentType
 import com.jumio.sdk.enums.JumioCredentialPart
 import com.jumio.sdk.enums.JumioDataCenter
+import com.jumio.sdk.enums.JumioLocationError
+import com.jumio.sdk.enums.JumioLocationState
 import com.jumio.sdk.enums.JumioScanMode
 import com.jumio.sdk.enums.JumioScanStep
 import com.jumio.sdk.enums.JumioScanUpdate
@@ -32,6 +34,7 @@ import com.jumio.sdk.exceptions.SDKNotConfiguredException
 import com.jumio.sdk.handler.JumioConfirmationHandler
 import com.jumio.sdk.handler.JumioRejectHandler
 import com.jumio.sdk.interfaces.JumioControllerInterface
+import com.jumio.sdk.interfaces.JumioLocationInterface
 import com.jumio.sdk.interfaces.JumioScanPartInterface
 import com.jumio.sdk.result.JumioResult
 import com.jumio.sdk.retry.JumioRetryReason
@@ -39,6 +42,7 @@ import com.jumio.sdk.scanpart.JumioAddonScanPartConfiguration
 import com.jumio.sdk.scanpart.JumioScanPart
 import com.jumio.sdk.termsofuse.JumioTermsOfUse
 import com.jumio.sdk.views.JumioFileAttacher
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +50,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 private const val TAG = "CustomUIViewModel"
-private val USA_COUNTRY_CODES = listOf("USA", "CAN")
+val USA_COUNTRY_CODES = listOf("USA", "CAN")
 
 class CustomUIViewModel(
 	val savedStateHandle: SavedStateHandle,
@@ -54,9 +58,13 @@ class CustomUIViewModel(
 	token: String,
 	dataCenter: JumioDataCenter,
 	customTheme: Int,
-) : AndroidViewModel(application), JumioControllerInterface, JumioScanPartInterface {
+) : AndroidViewModel(application), JumioControllerInterface, JumioScanPartInterface, JumioLocationInterface {
 
 	val consentPageLoaderState = MutableStateFlow(false)
+	val locationState = MutableStateFlow<JumioLocationState?>(null)
+	var prominentDisclosureConsented: Boolean
+		get() = savedStateHandle["prominentDisclosureConsented"] ?: false
+		set(value) = savedStateHandle.set("prominentDisclosureConsented", value)
 	val navigationState = MutableStateFlow<AppNavigation?>(null)
 
 	val confirmationHandler: JumioConfirmationHandler = JumioConfirmationHandler()
@@ -90,6 +98,7 @@ class CustomUIViewModel(
 	val consentItems = MutableStateFlow<List<JumioConsentItem>>(emptyList())
 	val termsOfUse = MutableStateFlow<JumioTermsOfUse?>(null)
 	val scanAlignmentState = MutableStateFlow("")
+	val extractionProgress = MutableStateFlow<Float?>(null)
 	val flipDocument = MutableStateFlow("")
 	val workflowResult = MutableStateFlow<JumioResult?>(null)
 	var isNewCredentialStarted = false
@@ -201,6 +210,12 @@ class CustomUIViewModel(
 					jumioScanUpdate.name
 				}
 			}
+			JumioScanUpdate.EXTRACTION_PROGRESS -> {
+				extractionProgress.value = (data as? Float)?.coerceIn(0f, 1f)
+			}
+			JumioScanUpdate.FALLBACK -> {
+				extractionProgress.value = null
+			}
 			else -> {
 				scanAlignmentState.value = ""
 			}
@@ -220,6 +235,8 @@ class CustomUIViewModel(
 
 			JumioScanStep.STARTED -> {
 				// Hide loader
+				extractionProgress.value = null
+				scanAlignmentState.value = ""
 			}
 
 			JumioScanStep.ATTACH_ACTIVITY -> {}
@@ -238,10 +255,18 @@ class CustomUIViewModel(
 			}
 
 			JumioScanStep.NEXT_PART -> {
+				extractionProgress.value = null
+				scanAlignmentState.value = ""
 				navigationState.value = AppNavigation.Scan
-				flipDocument.value = context.getString(R.string.flip_document) + " $data"
+				flipDocument.value = if (data == JumioCredentialPart.ADDITIONAL_PART) {
+					currentScanPart?.additionalPart?.pageNumber?.let {
+						context.getString(R.string.capture_additional_page_number, it)
+					} ?: context.getString(R.string.capture_additional_page)
+				} else {
+					context.getString(R.string.flip_document) + " $data"
+				}
 				viewModelScope.launch(Dispatchers.Main) {
-					delay(3000)
+					delay(3000.milliseconds)
 					flipDocument.value = ""
 				}
 			}
@@ -270,6 +295,7 @@ class CustomUIViewModel(
 			}
 
 			JumioScanStep.RETRY -> {
+				extractionProgress.value = null
 				retryReason = data as? JumioRetryReason
 				val errorMessage = retryReason?.let { "${it.code}\n${it.message}" } ?: "Unknown Error"
 				navigationState.value = AppNavigation.Error(
@@ -279,6 +305,7 @@ class CustomUIViewModel(
 			}
 
 			JumioScanStep.CAN_FINISH -> {
+				extractionProgress.value = null
 				finishScanPartAndContinue()
 			}
 
@@ -302,9 +329,22 @@ class CustomUIViewModel(
 
 	override fun onCleared() {
 		super.onCleared()
-		if (jumioController?.isComplete == false) {
-			jumioController?.stop()
+		// Must be called independently of isComplete as long as the workflow is not finished or canceled (no-op after)
+		jumioController?.stop()
+	}
+
+	override fun location(state: JumioLocationState, error: JumioLocationError?) {
+		Log.d(TAG, "Location state: $state${error?.let { " - $it" }.orEmpty()}")
+		locationState.value = state
+		when (state) {
+			JumioLocationState.LOCATING -> Unit
+			JumioLocationState.FINISHED -> startWithFirstCredential()
+			JumioLocationState.ERROR -> Toast.makeText(getApplication(), error?.name, Toast.LENGTH_LONG).show()
 		}
+	}
+
+	fun startLocating() {
+		jumioController?.startLocating(prominentDisclosureConsented, this)
 	}
 
 	fun onConsentItemToggle(consentItem: JumioConsentItem, isChecked: Boolean) {
@@ -343,7 +383,14 @@ class CustomUIViewModel(
 		Log.d(TAG, "onUiEvent $uiEvent")
 		when (uiEvent) {
 			is CustomUIEvent.StartClicked -> {
-				startWithFirstCredential()
+				if (jumioController?.isLocationRequired == true &&
+					locationState.value != JumioLocationState.FINISHED &&
+					jumioController?.getUnconsentedItems()?.isEmpty() == true
+				) {
+					navigationState.value = AppNavigation.Location
+				} else {
+					startWithFirstCredential()
+				}
 			}
 			is CustomUIEvent.CountrySelected -> {
 				selectedCountry = uiEvent.country
@@ -376,11 +423,11 @@ class CustomUIViewModel(
 		}
 		Log.d(TAG, "User consented to all consent items")
 		try {
-			// cancel the credential here in case it is the first one..
+			// cancel the credential here in case it is the first one...
 			try {
 				currentCredential?.cancel()
 			} catch (e: Exception) {
-				// Current credential cannot be cancelled, ignore the error
+				// Current credential cannot be canceled, ignore the error
 				Log.e(TAG, e.message ?: "credential cancel failed")
 			}
 			currentCredentialInfo = credentialInfoList.value.firstOrNull()
@@ -390,6 +437,7 @@ class CustomUIViewModel(
 		} catch (e: IllegalArgumentException) {
 			// Current credential could not be started
 			Log.e(TAG, e.message ?: "credential start failed")
+			Toast.makeText(getApplication(), e.message, Toast.LENGTH_LONG).show()
 		} catch (e: SDKNotConfiguredException) {
 			Log.e(TAG, e.message ?: "SDKNotConfiguredException")
 		}
@@ -436,7 +484,7 @@ class CustomUIViewModel(
 			try {
 				currentScanPart?.cancel()
 			} catch (e: Exception) {
-				// Current credential cannot be cancelled, ignore the error
+				// Current credential cannot be canceled, ignore the error
 				Log.e(TAG, e.message ?: "scan part cancel failed")
 			}
 			currentCredentialPart = credentialPart

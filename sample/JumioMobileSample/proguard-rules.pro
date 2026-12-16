@@ -25,33 +25,6 @@
   public <init>();
 }
 
-# Jumio
--keep class com.jumio.** { *; }
--keep class jumio.** { *; }
 -dontwarn org.jetbrains.annotations.ApiStatus$Internal
 -dontwarn org.jetbrains.annotations.ApiStatus$ScheduledForRemoval
 
-# Tensorflow
--keep class org.tensorflow.** { *; }
--keep class org.tensorflow.**$* { *; }
--dontwarn org.tensorflow.**
-
-# JMRTD
--keep class org.jmrtd.** { *; }
--keep class net.sf.scuba.** { *;}
--keep class org.bouncycastle.** { *;}
--keep class org.ejbca.** { *;}
--dontwarn java.nio.**
--dontwarn org.codehaus.**
--dontwarn org.ejbca.**
--dontwarn org.bouncycastle.**
--dontwarn module-info
-
-#Dynamic Delivery Module
--keepclassmembers class com.google.android.play.core.splitinstall.SplitInstallHelper {
-*** loadLibrary(android.content.Context,java.lang.String);
-}
-
--keep,includedescriptorclasses class com.jumio.ale.swig.** {
-*** swigDirectorDisconnect();
-}

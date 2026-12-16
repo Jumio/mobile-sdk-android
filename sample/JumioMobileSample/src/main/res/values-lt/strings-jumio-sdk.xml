@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Analizuojami biometriniai duomenys</string>
 	<string name="jumio_brazil_cnh_subtitle">Norėdami tęsti įkėlimą įsitikinkite, kad atsisiuntėte skaitmeninio vairuotojo pažymėjimo PDF failą iš oficialios vyriausybės programėlės [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Įkelti „CNH Digital PDF“</string>
+	<string name="jumio_bsn_scan_capture_page">Nufotografuokite puslapį su QR kodu</string>
+	<string name="jumio_bsn_scan_turn_page">Atverskite puslapį su QR kodu</string>
 	<string name="jumio_button">Mygtukas</string>
+	<string name="jumio_button_allow">Leisti</string>
 	<string name="jumio_button_cancel">Atšaukti</string>
 	<string name="jumio_button_continue">Tęsti</string>
+	<string name="jumio_button_not_now">Ne dabar</string>
+	<string name="jumio_button_open_settings">Atidaryti nustatymus</string>
 	<string name="jumio_button_retry">Bandykite dar kartą</string>
 	<string name="jumio_change_issuing_country">Pakeisti išdavusią šalį</string>
 	<string name="jumio_choose_file_location">Pasirinkite failo vietą</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Nuotraukoje yra atspindžių</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Nufotografuokite galinę dokumento pusę</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Trūksta galinės jūsų dokumento pusės</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Įsitikinkite, kad visas brūkšninis kodas yra matomas, ryškus ir be atspindžių.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Nufotografuokite priekinę dokumento pusę</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Trūksta priekinės jūsų dokumento pusės</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Jūsų dokumento nuotraukoje nesimato patvirtinimui reikalingų duomenų</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Per šviesu</string>
 	<string name="jumio_face_reject_title_too_dark">Per tamsu</string>
 	<string name="jumio_face_reject_title_too_much_movement">Per daug judesio</string>
+	<string name="jumio_geolocation_determine_your_current_location">Kad galėtume atlikti patvirtinimą, turime nustatyti jūsų dabartinę vietovę.</string>
+	<string name="jumio_geolocation_disclosure_statement">Tapatybės patvirtinimo ir sukčiavimo prevencijos tikslais Jumio paslauga turi nustatyti jūsų dabartinę vietą</string>
+	<string name="jumio_geolocation_error_header">Leisti prieigą prie vietovės</string>
+	<string name="jumio_geolocation_settings">Norėdami tęsti patvirtinimą, atidarykite programėlės nustatymus ir leiskite pasiekti vietovę</string>
 	<string name="jumio_id_confirm_button_confirm">Patvirtinti</string>
 	<string name="jumio_id_confirm_button_retry">Pakartokite</string>
 	<string name="jumio_id_confirm_paragraph">Patikrinkite, ar visi duomenys aiškiai matomi ir įskaitomi</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Nuskaitymas optimizuotas siekiant pagreitinti procedūrą</string>
 	<string name="jumio_id_scan_manual">Nufotografuokite savo asmens dokumentą</string>
 	<string name="jumio_id_scan_manual_tips">Nufotografuokite visą dokumentą</string>
-	<string name="jumio_id_scan_prompt_analyzing">Analizuojamas vaizdas…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Pavyko!</string>
 	<string name="jumio_id_scan_prompt_captured">Užfiksuota</string>
 	<string name="jumio_id_scan_prompt_center_id">Lygiuokite savo dokumentą centre</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Atverskite GALINĘ pusę</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Laikykite dokumentą lygiagrečiai</string>
 	<string name="jumio_id_scan_prompt_hold_still">Nejudėkite…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Stovėkite tiesiai</string>
 	<string name="jumio_id_scan_prompt_move_closer">Prieikite arčiau</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Bandykite dar kartą</string>
 	<string name="jumio_id_scan_tips_focusing">Įsitikinkite, kad nuotrauka sufokusuota</string>
 	<string name="jumio_id_scan_tips_glare">Venkite atspindžių ar ryškių šviesos spindulių</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Laikykite asmens dokumentą lygiagrečiai su fotoaparatu</string>
 	<string name="jumio_id_scan_tips_lighting">Nefotografuokite tamsoje</string>
 	<string name="jumio_id_scan_tips_placing">Padėkite dokumentą ant lygaus paviršiaus</string>
 	<string name="jumio_id_scan_tips_title">Patarimai</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Norėdami patvirtinti jūsų tapatybę ir įsitikinti, kad esate tikras asmuo, turėsime nuskaityti jūsų veidą.</string>
 	<string name="jumio_loaders_almost_there">Beveik baigta…</string>
 	<string name="jumio_loaders_finishing_up">Užbaigiama…</string>
+	<string name="jumio_loaders_geolocation">Tikrinimo tikslais turime nustatyti jūsų dabartinę vietą…</string>
 	<string name="jumio_loaders_starting_camera">Paleidžiama kamera…</string>
 	<string name="jumio_loaders_success">Pavyko</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Tai užtruks akimirką</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Pasirinkite asmens dokumento tipą</string>
 	<string name="jumio_selfiedone_ID_Found">Asmens dokumentas rastas</string>
 	<string name="jumio_selfiedone_continue">Tęsti</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Jei jau patvirtinote savo tapatybę vienam iš mūsų klientų, gali būti, kad galėsime panaudoti jūsų anksčiau pateiktą asmens dokumentą.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Jei jau patvirtinote savo tapatybę naudodami „Jumio“, gali būti, kad galėsime panaudoti jūsų anksčiau pateiktą asmens dokumentą.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Pasirinkite greitesnį patvirtinimą</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Ne, nuskaityti asmens dokumentą rankiniu būdu</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Nuskaityti asmens dokumentą rankiniu būdu</string>

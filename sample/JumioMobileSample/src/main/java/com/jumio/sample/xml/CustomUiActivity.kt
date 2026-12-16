@@ -1,15 +1,19 @@
 // (c) 2026 Jumio All rights reserved. US Patent App.
 package com.jumio.sample.xml
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.Drawable
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import android.util.TypedValue
 import android.view.View
@@ -23,17 +27,28 @@ import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
+import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.common.api.ResolvableApiException
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.LocationSettingsRequest
+import com.google.android.gms.location.Priority
 import com.google.android.material.snackbar.Snackbar
 import com.jumio.defaultui.JumioActivity
 import com.jumio.sample.R
@@ -58,7 +73,10 @@ import com.jumio.sdk.enums.JumioConsentType
 import com.jumio.sdk.enums.JumioCredentialPart
 import com.jumio.sdk.enums.JumioDataCenter
 import com.jumio.sdk.enums.JumioFallbackReason
+import com.jumio.sdk.enums.JumioFeaturePermissions
 import com.jumio.sdk.enums.JumioFlashState
+import com.jumio.sdk.enums.JumioLocationError
+import com.jumio.sdk.enums.JumioLocationState
 import com.jumio.sdk.enums.JumioScanMode
 import com.jumio.sdk.enums.JumioScanStep
 import com.jumio.sdk.enums.JumioScanUpdate
@@ -67,6 +85,7 @@ import com.jumio.sdk.exceptions.SDKNotConfiguredException
 import com.jumio.sdk.handler.JumioConfirmationHandler
 import com.jumio.sdk.handler.JumioRejectHandler
 import com.jumio.sdk.interfaces.JumioControllerInterface
+import com.jumio.sdk.interfaces.JumioLocationInterface
 import com.jumio.sdk.interfaces.JumioScanPartInterface
 import com.jumio.sdk.result.JumioResult
 import com.jumio.sdk.retry.JumioRetryReason
@@ -84,9 +103,13 @@ import kotlin.math.roundToInt
 
 private const val TAG = "CustomUiActivity"
 private const val PERMISSION_REQUEST_CODE = 100
+private const val LOCATION_INTERVAL_MS = 10_000L
+private const val ANDROID_17_API_LEVEL = 37
 private const val EXTRA_TOKEN = "token"
 private const val EXTRA_DATACENTER = "datacenter"
 private const val EXTRA_CUSTOMTHEME = "customtheme"
+private const val STATE_DISCLOSURE_CONSENTED = "prominentDisclosureConsented"
+private const val STATE_LOCATION_VISIBLE = "locationVisible"
 
 /**
  * Sample implementation that handles the whole Jumio SDK Workflow for the Custom UI approach
@@ -124,6 +147,36 @@ class CustomUiActivity :
 
 	private var cameraFacing: JumioCameraFacing? = null
 
+	private var prominentDisclosureConsented = false
+
+	private val appSettingsLauncher =
+		registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+			val granted = JumioSDK.hasPermissionsFor(this, JumioFeaturePermissions.LOCATION)
+			log("Returned from the app settings, location permission granted: $granted")
+			if (granted) requestDeviceLocation()
+		}
+
+	private val deviceLocationResolutionLauncher =
+		registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+			log("Device location turned on: ${result.resultCode == RESULT_OK}")
+		}
+
+	private val deviceLocationSettingsLauncher =
+		registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+			log("Device location turned on: ${JumioSDK.isDeviceLocationEnabled(this)}")
+		}
+
+	private val locationInterface = object : JumioLocationInterface {
+		override fun location(state: JumioLocationState, error: JumioLocationError?) {
+			runOnUiThread {
+				log("Location state: $state${error?.let { " - $it" }.orEmpty()}")
+				if (state == JumioLocationState.FINISHED) {
+					hideView(binding.locationLayout, binding.loadingIndicator)
+				}
+			}
+		}
+	}
+
 	private fun validatePermissions(): Boolean {
 		if (JumioSDK.hasAllRequiredPermissions(this)) {
 			return true
@@ -138,9 +191,8 @@ class CustomUiActivity :
 	override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
 		super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
-		if (requestCode != PERMISSION_REQUEST_CODE ||
-			grantResults.isEmpty() ||
-			grantResults[0] != PackageManager.PERMISSION_GRANTED
+		if (requestCode == PERMISSION_REQUEST_CODE &&
+			(grantResults.isEmpty() || grantResults[0] != PackageManager.PERMISSION_GRANTED)
 		) {
 			finish()
 		}
@@ -239,6 +291,30 @@ class CustomUiActivity :
 			}
 		}
 
+		binding.requestPermissionButton.setOnClickListener {
+			showProminentDisclosure()
+		}
+
+		binding.locationButton.setOnErrorListener { error ->
+			log("Location button error: ${error.javaClass.simpleName}: ${error.message}", Color.RED)
+		}
+		binding.locationButton.setOnPermissionResultListener {
+			// One of the two location permissions is enough, the button may report false if only the approximate one
+			// was granted
+			when {
+				JumioSDK.hasPermissionsFor(this, JumioFeaturePermissions.LOCATION) -> {
+					log("Location permission granted")
+					requestDeviceLocation()
+				}
+				isLocationPermissionDeniedForGood() -> showLocationPermissionSettingsDialog()
+				else -> log("Location permission denied")
+			}
+		}
+
+		binding.startLocatingButton.setOnClickListener {
+			startLocating()
+		}
+
 		binding.userConsentedButton.setOnClickListener {
 			consentItems.forEach {
 				if (it.type == JumioConsentType.ACTIVE) {
@@ -254,6 +330,9 @@ class CustomUiActivity :
 			if (userConsentedAll()) {
 				hideViewsAfter(binding.credentialLayout)
 				log("User consented to all consent items")
+				if (jumioController.isLocationRequired) {
+					binding.locationLayout.visibility = View.VISIBLE
+				}
 			} else {
 				log("User consent is missing")
 			}
@@ -274,6 +353,143 @@ class CustomUiActivity :
 	private fun userConsentedAll(): Boolean {
 		val unconsentedItems = jumioController.getUnconsentedItems()
 		return unconsentedItems.isEmpty()
+	}
+
+	/**
+	 * Explains why the approximate location is collected before any permission is requested.
+	 */
+	private fun showProminentDisclosure() {
+		if (prominentDisclosureConsented) {
+			requestLocationPermission()
+		} else {
+			AlertDialog.Builder(this)
+				.setTitle(R.string.location_disclosure_title)
+				.setMessage(R.string.location_disclosure_message)
+				.setCancelable(true)
+				.setPositiveButton(R.string.location_disclosure_accept) { _, _ ->
+					log("Prominent disclosure consent: true")
+					prominentDisclosureConsented = true
+					requestLocationPermission()
+				}
+				.setNegativeButton(R.string.location_disclosure_decline) { _, _ ->
+					log("Prominent disclosure consent: false")
+					prominentDisclosureConsented = false
+				}
+				.show()
+		}
+	}
+
+	private fun requestLocationPermission() {
+		if (JumioSDK.hasPermissionsFor(this, JumioFeaturePermissions.LOCATION)) {
+			binding.locationButton.visibility = View.GONE
+			requestDeviceLocation()
+		} else {
+			binding.locationButton.visibility = View.VISIBLE
+		}
+	}
+
+	/**
+	 * On Android 17 and later the location button requests the precise location only, the rationale of the approximate
+	 * permission is never updated by it, so only the precise permission tells if the system will not ask again.
+	 * On Android 16 and lower the library requests both permissions together, so none of them may have a rationale.
+	 */
+	private fun isLocationPermissionDeniedForGood(): Boolean {
+		val permissions = if (Build.VERSION.SDK_INT >= ANDROID_17_API_LEVEL) {
+			listOf(Manifest.permission.ACCESS_FINE_LOCATION)
+		} else {
+			JumioFeaturePermissions.LOCATION.permissions
+		}
+		return permissions.none { ActivityCompat.shouldShowRequestPermissionRationale(this, it) }
+	}
+
+	/**
+	 * Explains why the location permission is needed and sends the user to the app settings, the only place where
+	 * it can be allowed after it has been denied for good.
+	 */
+	private fun showLocationPermissionSettingsDialog() {
+		AlertDialog.Builder(this)
+			.setTitle(R.string.location_settings_title)
+			.setMessage(R.string.location_settings_message)
+			.setCancelable(false)
+			.setPositiveButton(R.string.location_settings_open) { _, _ -> openAppSettings() }
+			.setNegativeButton(R.string.location_settings_cancel) { _, _ ->
+				log("User did not open the app settings")
+			}
+			.show()
+	}
+
+	private fun openAppSettings() {
+		log("Location permission is denied for good, opening the app settings")
+		appSettingsLauncher.launch(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
+	}
+
+	/**
+	 * The device location can not be switched on silently, the user has to do it. With Google Play services, a
+	 * system dialog lets the user turn it on without leaving the app, otherwise the system settings are opened.
+	 */
+	private fun requestDeviceLocation() {
+		if (!JumioSDK.isDeviceLocationEnabled(this)) {
+			if (isGooglePlayServicesAvailable()) {
+				requestDeviceLocationWithGooglePlayServices()
+			} else {
+				showLocationOffDialog()
+			}
+		}
+	}
+
+	private fun isGooglePlayServicesAvailable() =
+		GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(this) == ConnectionResult.SUCCESS
+
+	private fun requestDeviceLocationWithGooglePlayServices() {
+		// Balanced power accuracy is sufficient for the approximate location, it determines the settings that have to be on
+		val locationRequest = LocationRequest.Builder(Priority.PRIORITY_BALANCED_POWER_ACCURACY, LOCATION_INTERVAL_MS)
+			.build()
+		val settingsRequest = LocationSettingsRequest.Builder().addLocationRequest(locationRequest).build()
+
+		LocationServices.getSettingsClient(this)
+			.checkLocationSettings(settingsRequest)
+			.addOnSuccessListener { log("Device location is on") }
+			.addOnFailureListener { exception ->
+				if (exception is ResolvableApiException) {
+					log("Device location is off, asking the user to turn it on")
+					// The dialog is started by a PendingIntent of Google Play services. The sender has to allow it to
+					// start the activity, otherwise the system blocks it as a background activity launch.
+					val options = ActivityOptionsCompat.makeBasic()
+						.setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+					deviceLocationResolutionLauncher.launch(
+						IntentSenderRequest.Builder(exception.resolution).build(),
+						options
+					)
+				} else {
+					log("Device location settings can not be resolved: ${exception.message}")
+					showLocationOffDialog()
+				}
+			}
+	}
+
+	/**
+	 * Explains why the device location is needed and sends the user to the system location settings,
+	 * for devices without Google Play services where the system can not show a dialog to turn it on.
+	 */
+	private fun showLocationOffDialog() {
+		AlertDialog.Builder(this)
+			.setTitle(R.string.location_off_title)
+			.setMessage(R.string.location_off_message)
+			.setCancelable(false)
+			.setPositiveButton(R.string.location_off_turn_on) { _, _ -> openLocationSettings() }
+			.setNegativeButton(R.string.location_off_close) { _, _ ->
+				log("User did not turn on the device location")
+			}
+			.show()
+	}
+
+	private fun openLocationSettings() {
+		log("Device location is off, opening location settings")
+		deviceLocationSettingsLauncher.launch(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+	}
+
+	private fun startLocating() {
+		jumioController.startLocating(prominentDisclosureConsented, locationInterface)
 	}
 
 	private fun initConsentUi() {
@@ -528,7 +744,8 @@ class CustomUiActivity :
 			scanPart = activeScanPart
 
 			hideView(binding.loadingIndicator)
-			onInitialized(credentials, jumioController.getUnconsentedItems(), termsOfUse)
+			onInitialized(credentials, jumioController.getUnconsentedItems().ifEmpty { null }, termsOfUse)
+			restoreLocationUi(savedInstanceState)
 			credential?.let {
 				val country = savedInstanceState.getString("selectedCountry")
 				val document = savedInstanceState.getString("selectedDocument")
@@ -549,8 +766,23 @@ class CustomUiActivity :
 		}
 	}
 
+	/**
+	 * Changing the location permission in the app settings can restart the app process. The location views and the
+	 * consent to the prominent disclosure are then restored, otherwise only the consent views are shown again.
+	 */
+	private fun restoreLocationUi(savedInstanceState: Bundle) {
+		prominentDisclosureConsented = savedInstanceState.getBoolean(STATE_DISCLOSURE_CONSENTED)
+		if (savedInstanceState.getBoolean(STATE_LOCATION_VISIBLE) && jumioController.isLocationRequired) {
+			hideViewsAfter(binding.credentialLayout)
+			binding.locationLayout.visibility = View.VISIBLE
+		}
+	}
+
 	override fun onSaveInstanceState(outState: Bundle) {
 		super.onSaveInstanceState(outState)
+
+		outState.putBoolean(STATE_DISCLOSURE_CONSENTED, prominentDisclosureConsented)
+		outState.putBoolean(STATE_LOCATION_VISIBLE, binding.locationLayout.isVisible)
 
 		outState.putString("selectedCountry", binding.customCountrySpinner.selectedItem as? String)
 		outState.putString("selectedDocument", binding.customDocumentSpinner.selectedItem as? String)
@@ -581,11 +813,13 @@ class CustomUiActivity :
 			backPressCallback.remove()
 		}
 
-		try {
-			// Cancel (and destroy) any active scan part
-			scanPart?.cancel()
-		} catch (e: SDKNotConfiguredException) {
-			Log.w(TAG, e)
+		if (isFinishing) {
+			try {
+				// Cancel (and destroy) any active scan part
+				scanPart?.cancel()
+			} catch (e: SDKNotConfiguredException) {
+				Log.w(TAG, e)
+			}
 		}
 
 		super.onDestroy()
@@ -666,6 +900,7 @@ class CustomUiActivity :
 				try {
 					credential = jumioController.start(credentialInfo)
 					view.tag = true
+					binding.locationLayout.visibility = View.GONE
 				} catch (e: IllegalArgumentException) {
 					showError(e.message)
 					return@setOnClickListener
@@ -780,6 +1015,7 @@ class CustomUiActivity :
 			JumioScanUpdate.TILT -> log("Tilt your document, ${data as JumioTiltState}")
 			JumioScanUpdate.IMAGE_ANALYSIS -> log("Analyzing your image. Hold still.")
 			JumioScanUpdate.ROTATE -> log("Rotate")
+			JumioScanUpdate.EXTRACTION_PROGRESS -> log("Progress: ${data as Float}")
 			else -> Unit
 		}
 	}
@@ -828,6 +1064,9 @@ class CustomUiActivity :
 				binding.loadingIndicator.visibility = View.GONE
 				if (data is JumioCredentialPart) {
 					logText += ": $data\nExtraction Method: ${scanPart?.scanMode}"
+					scanPart?.additionalPart?.pageNumber?.let {
+						logText += "\nPage number: $it"
+					}
 				}
 				binding.startFallback.isEnabled = scanPart?.hasFallback == true
 				binding.takePicture.isEnabled = scanView.isShutterEnabled
@@ -1222,6 +1461,7 @@ class CustomUiActivity :
 			binding.scanSideLayout,
 			binding.topMarginSeekBarLayout,
 			binding.userConsentLayout,
+			binding.locationLayout,
 			binding.fasterVerificationLayout,
 			binding.lookupResultLayout,
 			binding.scanPartControls,

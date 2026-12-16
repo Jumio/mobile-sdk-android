@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">កំពុងវិភាគទិន្នន័យជីវមាត្រ</string>
 	<string name="jumio_brazil_cnh_subtitle">ដើម្បីបន្តអាប់ឡូដ ត្រូវប្រាកដថា អ្នកបានទាញយកប័ណ្ណបើកបរឌីជីថលជាទម្រង់ PDF ពីកម្មវិធីផ្លូវការរបស់រដ្ឋាភិបាល [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">អាប់ឡូដ CNH Digital PDF</string>
+	<string name="jumio_bsn_scan_capture_page">ថតទំព័រដែលមានកូដ QR</string>
+	<string name="jumio_bsn_scan_turn_page">បើកទៅទំព័រដែលមានកូដ QR</string>
 	<string name="jumio_button">ប៊ូតុង</string>
+	<string name="jumio_button_allow">អនុញ្ញាត</string>
 	<string name="jumio_button_cancel">បោះបង់</string>
 	<string name="jumio_button_continue">បន្ត</string>
+	<string name="jumio_button_not_now">មិនមែនពេលនេះទេ</string>
+	<string name="jumio_button_open_settings">បើកការកំណត់</string>
 	<string name="jumio_button_retry">សូមព្យាយាមម្ដងទៀត</string>
 	<string name="jumio_change_issuing_country">ប្តូរប្រទេសដែលចេញអោយ</string>
 	<string name="jumio_choose_file_location">ជ្រើសរើស​ទីតាំង​ឯកសារ</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">រូបភាពមានស្រមោល</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">ថតរូបភាពនៅផ្នែកខាងក្រោយនៃឯកសាររបស់អ្នក</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">ផ្នែកខាងក្រោយនៃឯកសាររបស់អ្នកបាត់</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">ត្រូវប្រាកដថាបាកូដទាំងមូលអាចមើលឃើញ ច្បាស់ និងមិនចំណាំងពន្លឺ។</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">ចាប់ផ្តិតយករូបភាពនៅផ្នែកខាងមុខនៃឯកសាររបស់អ្នក</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">បាត់ផ្នែកខាងមុខនៃឯកសាររបស់អ្នក</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">រូបភាពនៃឯកសាររបស់អ្នកមិនបង្ហាញព័ត៌មានលម្អិតដែលត្រូវការសម្រាប់ការផ្ទៀងផ្ទាត់ទេ</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">ភ្លឺខ្លាំងពេក</string>
 	<string name="jumio_face_reject_title_too_dark">ងងឹតពេក</string>
 	<string name="jumio_face_reject_title_too_much_movement">មានចលនាច្រើនពេក</string>
+	<string name="jumio_geolocation_determine_your_current_location">យើងត្រូវកំណត់ទីតាំងបច្ចុប្បន្នរបស់អ្នកសម្រាប់គោលបំណងផ្ទៀងផ្ទាត់។</string>
+	<string name="jumio_geolocation_disclosure_statement">សេវាកម្ម Jumio ចាំបាច់ត្រូវកំណត់ទីតាំងបច្ចុប្បន្នរបស់អ្នក សម្រាប់គោលបំណងនៃការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ និងការទប់ស្កាត់ការក្លែងបន្លំ</string>
+	<string name="jumio_geolocation_error_header">អនុញ្ញាតការចូលប្រើទីតាំង</string>
+	<string name="jumio_geolocation_settings">ដើម្បីបន្តការផ្ទៀងផ្ទាត់ សូមបើកការកំណត់កម្មវិធីរបស់អ្នក និងអនុញ្ញាតការចូលប្រើទីតាំង</string>
 	<string name="jumio_id_confirm_button_confirm">បញ្ជាក់</string>
 	<string name="jumio_id_confirm_button_retry">ថតម្តងទៀត</string>
 	<string name="jumio_id_confirm_paragraph">ត្រូវប្រាកដថាព័ត៌មានលម្អិតអាចមើលឃើញច្បាស់ និងអានបាន</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">ការស្កេនត្រូវបានបង្កើនប្រសិទ្ធភាពដើម្បីឲ្យឧបករណ៍ដំណើរការបានកាន់តែប្រសើរ</string>
 	<string name="jumio_id_scan_manual">ថតរូបឯកសាររបស់អ្នក</string>
 	<string name="jumio_id_scan_manual_tips">ត្រូវប្រាកដថាថតឯកសារទាំងមូល</string>
-	<string name="jumio_id_scan_prompt_analyzing">វិភាគរូបភាព…</string>
 	<string name="jumio_id_scan_prompt_capture_success">យល់ហើយ!</string>
 	<string name="jumio_id_scan_prompt_captured">បានថតរូប</string>
 	<string name="jumio_id_scan_prompt_center_id">ដាក់ឯកសារចំកណ្ដាល</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">ត្រឡប់ទៅខាងក្រោយ</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">កាន់អត្តសញ្ញាណប័ណ្ណឱ្យស្របគ្នា</string>
 	<string name="jumio_id_scan_prompt_hold_still">កាន់ឲ្យនឹង…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">កាន់ឲ្យត្រង់</string>
 	<string name="jumio_id_scan_prompt_move_closer">ខិតឲ្យជិតជាងនេះ</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">សូមព្យាយាមម្ដងទៀត</string>
 	<string name="jumio_id_scan_tips_focusing">ត្រូវប្រាកដថាថតចំ</string>
 	<string name="jumio_id_scan_tips_glare">ចៀសវាងចំណាំងផ្លាត និងចាំងពន្លឺ</string>
+	<string name="jumio_id_scan_tips_hold_parallel">កាន់អត្តសញ្ញាណប័ណ្ណរបស់អ្នកឱ្យស្របនឹងកាមេរ៉ា</string>
 	<string name="jumio_id_scan_tips_lighting">កុំថតរូបក្នុងទីងងឹត</string>
 	<string name="jumio_id_scan_tips_placing">ដាក់អត្តសញ្ញាណប័ណ្ណលើផ្ទៃរាបស្មើ</string>
 	<string name="jumio_id_scan_tips_title">គន្លឹះ</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">យើងត្រូវស្កេនមុខរបស់អ្នក ដើម្បីផ្ទៀងផ្ទាត់អត្តសញ្ញាណរបស់អ្នក និងបញ្ជាក់ថាអ្នកជាមនុស្សពិត។</string>
 	<string name="jumio_loaders_almost_there">ជិតរួចរាល់ហើយ…</string>
 	<string name="jumio_loaders_finishing_up">កំពុងបញ្ចប់…</string>
+	<string name="jumio_loaders_geolocation">យើងចាំបាច់ត្រូវកំណត់ទីតាំងបច្ចុប្បន្នរបស់អ្នកសម្រាប់គោលបំណងផ្ទៀងផ្ទាត់…</string>
 	<string name="jumio_loaders_starting_camera">កំពុង​ចាប់ផ្តើម​កាមេរ៉ា…</string>
 	<string name="jumio_loaders_success">ជោគជ័យ</string>
 	<string name="jumio_loaders_this_will_take_a_moment">ការ​នេះ​នឹង​ใช้​ពេល​មួយ​ភ្លែត</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">ជ្រើសរើសប្រភេទឯកសារសម្គាល់ខ្លួន</string>
 	<string name="jumio_selfiedone_ID_Found">រកឃើញអត្តសញ្ញាណប័ណ្ណ</string>
 	<string name="jumio_selfiedone_continue">បន្ត</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">ប្រសិនបើអ្នកបានផ្ទៀងផ្ទាត់អត្តសញ្ញាណរបស់អ្នកជាមួយអតិថិជនណាមួយរបស់យើងរួចហើយ នោះយើងប្រហែលជាអាចប្រើឯកសារអត្តសញ្ញាណប័ណ្ណដែលអ្នកបានផ្តល់ពីមុន។</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">ប្រសិនបើអ្នកបានផ្ទៀងផ្ទាត់អត្តសញ្ញាណរបស់អ្នកដោយប្រើ Jumio រួចហើយ នោះយើងប្រហែលជាអាចប្រើឯកសារអត្តសញ្ញាណប័ណ្ណដែលអ្នកបានផ្តល់ពីមុន។</string>
 	<string name="jumio_selfiedone_faster_verification_title">ជ្រើសរើសការផ្ទៀងផ្ទាត់រហ័សជាងមុន</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">ទេ ស្កេនអត្តសញ្ញាណប័ណ្ណដោយដៃ</string>
 	<string name="jumio_selfiedone_scan_ID_manually">ស្កេនអត្តសញ្ញាណប័ណ្ណដោយដៃ</string>

@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Analyserar biometriska data</string>
 	<string name="jumio_brazil_cnh_subtitle">För att fortsätta med uppladdningen, se till att du har laddat ner ett digitalt körkort i PDF-format från den officiella myndighetsapplikationen [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Ladda upp CNH Digital (PDF)</string>
+	<string name="jumio_bsn_scan_capture_page">Ta en bild av sidan med QR-koden</string>
+	<string name="jumio_bsn_scan_turn_page">Vänd till sidan med QR-koden</string>
 	<string name="jumio_button">Knapp</string>
+	<string name="jumio_button_allow">Tillåt</string>
 	<string name="jumio_button_cancel">Avbryt</string>
 	<string name="jumio_button_continue">Fortsätt</string>
+	<string name="jumio_button_not_now">Inte nu</string>
+	<string name="jumio_button_open_settings">Öppna inställningar</string>
 	<string name="jumio_button_retry">Försök igen</string>
 	<string name="jumio_change_issuing_country">Byt utfärdandeland</string>
 	<string name="jumio_choose_file_location">Välj filplats</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Bilden har reflektioner</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Ta en bild av dokumentets baksida</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Baksidan av ditt dokument saknas</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Se till att hela streckkoden är synlig, skarp och utan blänk.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Ta en bild av dokumentets framsida</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Framsidan av ditt dokument saknas</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Bilden av ditt dokument visar inte uppgifterna som krävs för verifiering</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">För ljust</string>
 	<string name="jumio_face_reject_title_too_dark">För mörkt</string>
 	<string name="jumio_face_reject_title_too_much_movement">För mycket rörelse</string>
+	<string name="jumio_geolocation_determine_your_current_location">Vi måste fastställa din nuvarande plats för verifieringsändamål.</string>
+	<string name="jumio_geolocation_disclosure_statement">Jumio-tjänsten behöver fastställa din aktuella plats i syfte att verifiera identiteten och förhindra bedrägerier</string>
+	<string name="jumio_geolocation_error_header">Tillåt platsåtkomst</string>
+	<string name="jumio_geolocation_settings">För att fortsätta verifieringen, öppna dina appinställningar och tillåt platsåtkomst</string>
 	<string name="jumio_id_confirm_button_confirm">Bekräfta</string>
 	<string name="jumio_id_confirm_button_retry">TA NY BILD</string>
 	<string name="jumio_id_confirm_paragraph">Se till att alla uppgifter syns tydligt och är läsbara</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Skanning optimerad för bättre enhetsprestanda</string>
 	<string name="jumio_id_scan_manual">Ta en bild av ditt dokument</string>
 	<string name="jumio_id_scan_manual_tips">Se till att hela dokumentet inkluderas</string>
-	<string name="jumio_id_scan_prompt_analyzing">Analyserar bilden…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Jag förstår!</string>
 	<string name="jumio_id_scan_prompt_captured">Fångad</string>
 	<string name="jumio_id_scan_prompt_center_id">Centrera ditt dokument</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Vänd till BAKSIDAN</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Håll ID:t parallellt</string>
 	<string name="jumio_id_scan_prompt_hold_still">Håll stadigt …</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Håll rakt</string>
 	<string name="jumio_id_scan_prompt_move_closer">Flytta närmare</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Försök igen</string>
 	<string name="jumio_id_scan_tips_focusing">Se till att bilden är fokuserad</string>
 	<string name="jumio_id_scan_tips_glare">Undvik reflektioner och bländning</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Håll ditt ID parallellt med kameran</string>
 	<string name="jumio_id_scan_tips_lighting">Ta inte i bilden mörker</string>
 	<string name="jumio_id_scan_tips_placing">Placera ID:t på en plan yta</string>
 	<string name="jumio_id_scan_tips_title">Tips</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Vi måste skanna ditt ansikte för att verifiera din identitet och bekräfta att du är en riktig person.</string>
 	<string name="jumio_loaders_almost_there">Nästan klar…</string>
 	<string name="jumio_loaders_finishing_up">Slutför…</string>
+	<string name="jumio_loaders_geolocation">Vi måste fastställa din nuvarande plats för verifieringsändamål…</string>
 	<string name="jumio_loaders_starting_camera">Startar kamera…</string>
 	<string name="jumio_loaders_success">Lyckades</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Det här tar ett ögonblick</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Välj typ av id-handling</string>
 	<string name="jumio_selfiedone_ID_Found">ID-handling hittad</string>
 	<string name="jumio_selfiedone_continue">Fortsätt</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Om du redan har bekräftat din identitet hos en av våra kunder kan vi eventuellt använda en id-handling som du tidigare har tillhandahållit.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Om du redan har bekräftat din identitet med hjälp av Jumio kan vi eventuellt använda en id-handling som du tidigare har tillhandahållit.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Välj en snabbare verifiering</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Nej, skanna id manuellt</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Skanna ID manuellt</string>

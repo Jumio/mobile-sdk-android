@@ -12,6 +12,9 @@
 		android:xlargeScreens="true" />
 
 	<!-- optional start -->
+	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	<uses-permission android:name="android.permission.USE_LOCATION_BUTTON" />
 	<uses-permission android:name="android.permission.VIBRATE" />
 	<uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
 	<!-- optional end -->

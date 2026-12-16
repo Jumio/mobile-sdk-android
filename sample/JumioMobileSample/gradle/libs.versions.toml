@@ -1,11 +1,12 @@
 [versions]
-jumioSDK="4.19.1"
-androidGradlePlugin = "8.10.1"
+jumioSDK="4.20.0"
+androidGradlePlugin = "9.1.1"
 kotlin = "2.1.0"
 kotlinStdlib = "2.1.0"
 
 activityKtx = "1.10.1"
-multidex = "2.0.1"
+playServicesLocation = "21.3.0"
+locationButton = "1.0.0-alpha01"
 compose = "1.5.15"
 composeBom = "2026.06.01"
 composeActivity = "1.13.0"
@@ -37,7 +38,9 @@ jumio-nfc = { module = "com.jumio.android:nfc" }
 # Dependencies
 kotlin = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlinStdlib" }
 activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "activityKtx" }
-multidex = { module = "androidx.multidex:multidex", version.ref = "multidex" }
+play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
+androidx-locationbutton = { module = "androidx.core.locationbutton:locationbutton", version.ref = "locationButton" }
+androidx-locationbutton-compose = { module = "androidx.core.locationbutton:locationbutton-compose", version.ref = "locationButton" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }

@@ -129,8 +129,8 @@ Once you start up the sample application, you'll be given the option of trying o
 The minimum requirements for the SDK are:
 
 - Android 7.0 "Nougat" (API level 24) or higher
-- AGP version 8.10.1 or higher
-- Gradle version 8.11.1 or higher
+- AGP version 8.10.1 or higher (9.1.0 or higher if you use the Default UI module)
+- Gradle version 8.11.1 or higher (9.3.1 or higher if you use the Default UI module)
 - Internet connection
 - Jumio KYX
 
@@ -138,6 +138,7 @@ The minimum requirements for the SDK are:
 - SDK 4.17.0 will be the last SDK version supporting Android 6 (API level 23). All subsequent SDK versions will require at least Android 7.0 "Marshmallow" (API level 24).
 - SDK 4.14.0 will be the last SDK version supporting Android 5 (API level 21). All subsequent SDK versions will require at least Android 6.0 "Marshmallow" (API level 23).
 - Starting with SDK 4.9.0 the minimum required compile SDK version is 34. Also Gradle 8 is **required** to build the SDK!
+- Starting with SDK 4.20.0 the Default UI module requires compile SDK 37, AGP 9.1.0 and Gradle 9.3.1 or higher, because it uses the Android location button, see the [Transition Guide](docs/transition_guide.md).
 
 The following architectures are supported in the SDK:
 
@@ -250,48 +251,8 @@ Check the Android Studio [sample projects](sample/JumioMobileSample/) to learn t
 
 ### Proguard
 
-The Proguard settings should be applied automatically as they are defined as consumer Proguard rules within the SDK. The current rules can also be found in the [Sample app](sample/JumioMobileSample/proguard-rules.pro).
-
-#### Mandatory
-
-The following Proguard Keep rules have to be added to the application hosting the Jumio Android SDK:
-
-```text
-# Jumio
--keep class com.jumio.** { *; }
--keep class jumio.** { *; }
-```
-
-#### Optional
-
-The following Proguard Keep rules have to be added to the application hosting the Jumio Android SDK if the corresponding dependencies have been added:
-
-```text
-# Tensorflow
--keep class org.tensorflow.** { *; }
--keep class org.tensorflow.**$* { *; }
--dontwarn org.tensorflow.**
-
-# JMRTD
--keep class org.jmrtd.** { *; }
--keep class net.sf.scuba.** { *; }
--keep class org.bouncycastle.** { *; }
--keep class org.ejbca.** { *; }
--dontwarn java.nio.**
--dontwarn org.codehaus.**
--dontwarn org.ejbca.**
--dontwarn org.bouncycastle.**
--dontwarn module-info
-
-# Dynamic Delivery Module
--keepclassmembers class com.google.android.play.core.splitinstall.SplitInstallHelper {
-  *** loadLibrary(android.content.Context,java.lang.String);
-}
-
--keep,includedescriptorclasses class com.jumio.ale.swig.** {
-  *** swigDirectorDisconnect();
-}
-```
+All proguard rules are defined as consumer proguard rules within the SDK modules and are applied automatically.
+The SDK also ships tight rules for third parties that do not define their own rules like Bouncycastle, JMRTD and Scuba.
 
 #### Dexguard
 

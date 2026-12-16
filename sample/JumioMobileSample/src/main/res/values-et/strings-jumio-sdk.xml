@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Biomeetriliste andmete analüüsimine</string>
 	<string name="jumio_brazil_cnh_subtitle">Üleslaadimisega jätkamiseks veenduge, et olete ametlikust riiklikust rakendusest alla laadinud digitaalse juhiloa [({Carteira Digital de Trânsito})] PDF-i.</string>
 	<string name="jumio_brazil_cnh_upload_button">Laadige üles PDF-vormingus CNH Digital</string>
+	<string name="jumio_bsn_scan_capture_page">Jäädvustage QR-koodiga leht</string>
+	<string name="jumio_bsn_scan_turn_page">Keerake QR-koodiga lehele</string>
 	<string name="jumio_button">Nupp</string>
+	<string name="jumio_button_allow">Luba</string>
 	<string name="jumio_button_cancel">Tühista</string>
 	<string name="jumio_button_continue">Jätka</string>
+	<string name="jumio_button_not_now">Mitte praegu</string>
+	<string name="jumio_button_open_settings">Ava seaded</string>
 	<string name="jumio_button_retry">Proovige uuesti</string>
 	<string name="jumio_change_issuing_country">Muuda väljastanud riiki</string>
 	<string name="jumio_choose_file_location">Valige faili asukoht</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Pildil on peegeldused</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Pildistage dokumendi tagumist poolt</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Dokumendi tagumine pool on puudu</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Veenduge, et kogu vöötkood oleks nähtav, selge ja ilma helgita.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Pildistage dokumendi esimest poolt</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Dokumendi esimene pool on puudu</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Dokumendi pildil pole näha teie tuvastamiseks vajaminevaid andmeid</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Liiga ere</string>
 	<string name="jumio_face_reject_title_too_dark">Liiga tume</string>
 	<string name="jumio_face_reject_title_too_much_movement">Liiga palju liikumist</string>
+	<string name="jumio_geolocation_determine_your_current_location">Peame tuvastamise eesmärgil määrama teie praeguse asukoha.</string>
+	<string name="jumio_geolocation_disclosure_statement">Jumio teenus peab tuvastama teie praeguse asukoha isikusamasuse tuvastamise ja pettuste vältimise eesmärgil</string>
+	<string name="jumio_geolocation_error_header">Luba juurdepääs asukohale</string>
+	<string name="jumio_geolocation_settings">Kinnitamise jätkamiseks avage oma rakenduse seaded ja lubage juurdepääs asukohale</string>
 	<string name="jumio_id_confirm_button_confirm">Kinnitage</string>
 	<string name="jumio_id_confirm_button_retry">Uuesti</string>
 	<string name="jumio_id_confirm_paragraph">Veenduge, et kõik andmed oleksid nähtavad ja loetavad</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Seadme parema jõudluse saavutamiseks on skannimist optimeeritud</string>
 	<string name="jumio_id_scan_manual">Tehke foto oma dokumendist</string>
 	<string name="jumio_id_scan_manual_tips">Kontrollige, et kogu dokument oleks pildil nähtav</string>
-	<string name="jumio_id_scan_prompt_analyzing">Pildi analüüsimine…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Sain aru!</string>
 	<string name="jumio_id_scan_prompt_captured">Jäädvustatud</string>
 	<string name="jumio_id_scan_prompt_center_id">Tsentreerige oma dokument</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Pöörake TAGUMINE külg</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Hoidke dokumenti paralleelselt</string>
 	<string name="jumio_id_scan_prompt_hold_still">Olge paigal…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Selg sirgu</string>
 	<string name="jumio_id_scan_prompt_move_closer">Liikuge lähemale</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Proovige uuesti</string>
 	<string name="jumio_id_scan_tips_focusing">Kontrollige, et foto oleks fookuses</string>
 	<string name="jumio_id_scan_tips_glare">Vältige peegeldusi ja helkimisi</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Hoidke oma isikutunnistust kaameraga paralleelselt</string>
 	<string name="jumio_id_scan_tips_lighting">Ärge tehke fotot pimedas</string>
 	<string name="jumio_id_scan_tips_placing">Asetage dokument tasasele pinnale</string>
 	<string name="jumio_id_scan_tips_title">Näpunäited</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Peame skannima teie näo, et tuvastada teie isik ja veenduda, et olete päris inimene.</string>
 	<string name="jumio_loaders_almost_there">Peaaegu valmis…</string>
 	<string name="jumio_loaders_finishing_up">Lõpetamine…</string>
+	<string name="jumio_loaders_geolocation">Kinnitamise eesmärgil peame tuvastama teie praeguse asukoha…</string>
 	<string name="jumio_loaders_starting_camera">Kaamera käivitamine…</string>
 	<string name="jumio_loaders_success">Õnnestus</string>
 	<string name="jumio_loaders_this_will_take_a_moment">See võtab hetke</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Valige isikut tõendava dokumendi tüüp</string>
 	<string name="jumio_selfiedone_ID_Found">ID leitud</string>
 	<string name="jumio_selfiedone_continue">Jätka</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Kui olete juba oma isikusamasust mõne meie kliendi juures kinnitanud, saame võib-olla kasutada teie poolt varem esitatud isikut tõendavat dokumenti.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Kui olete oma isikusamasuse juba Jumio abil kinnitanud, saame võib-olla kasutada teie varem esitatud isikut tõendavat dokumenti.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Valige kiirem verifitseerimine</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Ei, skanni dokument käsitsi</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Skanni ID käsitsi</string>

@@ -43,9 +43,14 @@
 	<string name="jumio_analyzing_biometric">Analyzují se biometrické údaje…</string>
 	<string name="jumio_brazil_cnh_subtitle">Pokud chcete pokračovat v nahrávání, ujistěte se, že jste si stáhli digitální řidičský průkaz ve formátu PDF z oficiální vládní aplikace [({Carteira Digital de Trânsito})]</string>
 	<string name="jumio_brazil_cnh_upload_button">Nahrát digitální soubor PDF společnosti CNH</string>
+	<string name="jumio_bsn_scan_capture_page">Pořiďte snímek stránky s QR kódem</string>
+	<string name="jumio_bsn_scan_turn_page">Otočte na stránku s QR kódem</string>
 	<string name="jumio_button">Tlačítko</string>
+	<string name="jumio_button_allow">Povolit</string>
 	<string name="jumio_button_cancel">Zrušit</string>
 	<string name="jumio_button_continue">Pokračovat</string>
+	<string name="jumio_button_not_now">Ne teď</string>
+	<string name="jumio_button_open_settings">Otevřít nastavení</string>
 	<string name="jumio_button_retry">Zkusit znovu</string>
 	<string name="jumio_change_issuing_country">Změnit zemi vydání</string>
 	<string name="jumio_choose_file_location">Zvolit umístění souboru</string>
@@ -106,6 +111,7 @@
 	<string name="jumio_error_instant_feedback_glare_title">Obraz se leskne</string>
 	<string name="jumio_error_instant_feedback_missing_back_tip_back_side_doc">Vyfoťte zadní stranu dokumentu</string>
 	<string name="jumio_error_instant_feedback_missing_back_title">Zadní strana dokumentu chybí</string>
+	<string name="jumio_error_instant_feedback_missing_barcode_title">Ujistěte se, že je celý čárový kód viditelný, ostrý a bez odlesků.</string>
 	<string name="jumio_error_instant_feedback_missing_front_tip_front_side_doc">Vyfoťte přední stranu dokumentu</string>
 	<string name="jumio_error_instant_feedback_missing_front_title">Přední strana dokumentu chybí</string>
 	<string name="jumio_error_instant_feedback_missing_part_doc_title">Na obrázku vašeho dokumentu nejsou detaily požadované pro verifikaci</string>
@@ -136,6 +142,10 @@
 	<string name="jumio_face_reject_title_too_bright">Příliš mnoho světla</string>
 	<string name="jumio_face_reject_title_too_dark">Příliš tmavý obraz</string>
 	<string name="jumio_face_reject_title_too_much_movement">Příliš rychlý pohyb</string>
+	<string name="jumio_geolocation_determine_your_current_location">Pro účely ověření potřebujeme zjistit vaši aktuální polohu.</string>
+	<string name="jumio_geolocation_disclosure_statement">Služba Jumio potřebuje zjistit vaši aktuální polohu za účelem ověření totožnosti a prevence podvodů</string>
+	<string name="jumio_geolocation_error_header">Povolit přístup k poloze</string>
+	<string name="jumio_geolocation_settings">Chcete-li pokračovat v ověřování, otevřete nastavení aplikace a povolte přístup k poloze</string>
 	<string name="jumio_id_confirm_button_confirm">Potvrdit</string>
 	<string name="jumio_id_confirm_button_retry">Opakovat</string>
 	<string name="jumio_id_confirm_paragraph">Ujistěte se, že jsou údaje jasně viditelné a čitelné</string>
@@ -150,11 +160,11 @@
 	<string name="jumio_id_scan_hint_performance_fallback">Optimalizace skenování pro zajištění lepšího výkonu zařízení</string>
 	<string name="jumio_id_scan_manual">Pořiďte snímek svého dokumentu</string>
 	<string name="jumio_id_scan_manual_tips">Ujistěte se, že jste zachytili celý dokument</string>
-	<string name="jumio_id_scan_prompt_analyzing">Analýza obrázku…</string>
 	<string name="jumio_id_scan_prompt_capture_success">Mám to!</string>
 	<string name="jumio_id_scan_prompt_captured">Zachyceno</string>
 	<string name="jumio_id_scan_prompt_center_id">Umístěte svůj dokument do středu</string>
 	<string name="jumio_id_scan_prompt_flip_to_back">Překlopení na ZADNÍ STRANU</string>
+	<string name="jumio_id_scan_prompt_hold_parallel">Držte průkaz rovnoběžně</string>
 	<string name="jumio_id_scan_prompt_hold_still">Nehýbejte se…</string>
 	<string name="jumio_id_scan_prompt_hold_straight">Držte se rovně</string>
 	<string name="jumio_id_scan_prompt_move_closer">Pojďte blíže</string>
@@ -167,6 +177,7 @@
 	<string name="jumio_id_scan_tips_button_retry">Zkusit znovu</string>
 	<string name="jumio_id_scan_tips_focusing">Ujistěte se, že je snímek zaostřený</string>
 	<string name="jumio_id_scan_tips_glare">Vyhýbejte se odrazům a odleskům</string>
+	<string name="jumio_id_scan_tips_hold_parallel">Udržujte svůj doklad rovnoběžně s fotoaparátem</string>
 	<string name="jumio_id_scan_tips_lighting">Nepořizujte snímek ve tmě</string>
 	<string name="jumio_id_scan_tips_placing">Položte průkaz totožnosti na rovný povrch</string>
 	<string name="jumio_id_scan_tips_title">Tipy</string>
@@ -199,6 +210,7 @@
 	<string name="jumio_liveness_upfront_intro">Musíme naskenovat váš obličej, abychom ověřili vaši totožnost a to, že jste skutečná osoba.</string>
 	<string name="jumio_loaders_almost_there">Téměř hotovo…</string>
 	<string name="jumio_loaders_finishing_up">Dokončování…</string>
+	<string name="jumio_loaders_geolocation">Pro účely ověření musíme určit vaši aktuální polohu…</string>
 	<string name="jumio_loaders_starting_camera">Spouštění fotoaparátu…</string>
 	<string name="jumio_loaders_success">Úspěch</string>
 	<string name="jumio_loaders_this_will_take_a_moment">Bude to chvilku trvat</string>
@@ -222,7 +234,7 @@
 	<string name="jumio_select_id_type">Vyberte typ průkazu totožnosti</string>
 	<string name="jumio_selfiedone_ID_Found">Doklad totožnosti nalezen</string>
 	<string name="jumio_selfiedone_continue">Pokračovat</string>
-	<string name="jumio_selfiedone_faster_verification_subtitle">Pokud jste již ověřili svou totožnost u některého z našich zákazníků, možná budeme moci použít doklad totožnosti, který jste již dříve poskytli.</string>
+	<string name="jumio_selfiedone_faster_verification_subtitle">Pokud jste svou totožnost již ověřili pomocí Jumio, možná budeme moci použít doklad totožnosti, který jste dříve poskytli.</string>
 	<string name="jumio_selfiedone_faster_verification_title">Zvolte rychlejší ověření</string>
 	<string name="jumio_selfiedone_no_scan_id_manually_button">Ne, naskenovat průkaz manuálně</string>
 	<string name="jumio_selfiedone_scan_ID_manually">Naskenovat doklad ručně</string>
