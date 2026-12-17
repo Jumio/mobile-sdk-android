@@ -49,6 +49,7 @@ The Default UI module now depends on [`androidx.core.locationbutton:locationbutt
 #### Customization Changes
 
 - The animation which asks the user to turn to an additional page of a passport (Default UI) uses the existing NFC passport attributes `jumio_nfc_passport_cover`, `jumio_nfc_passport_page_dark`, `jumio_nfc_passport_page_light` and `jumio_nfc_passport_foreground` of the `Jumio.Nfc.Customization` style. No new attributes have been added.
+- The loading bar on the liveness scanning screen uses the new attributes `jumio_scanview_loadingbar_foreground` and `jumio_scanview_loadingbar_background`.
 - The Default UI is now displayed edge to edge, the screens draw behind the status bar and the navigation bar, and only their content is moved out of the bars.
   - The system bars are always transparent. `android:statusBarColor` and `android:navigationBarColor` of your theme are ignored. The bars show the background of the current screen, so use `jumio_background` to change how they look, and set `use_light_system_bars` to match it (`true` for dark icons on a light background).
   - The `status_bar_scrim`, `nav_bar_scrim`, `system_ui_scrim_light` and `system_ui_scrim_dark` colors have been removed.
